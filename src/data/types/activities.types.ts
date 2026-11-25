@@ -109,3 +109,10 @@ export type CreateActivityInput = {
   dueDate?: string | null;
   priority?: Priority | null;
 };
+
+
+export type GardenActivity = {
+  id: number;
+  title: string;
+  totalCompletions: number;
+}

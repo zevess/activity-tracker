@@ -21,13 +21,11 @@ export default function ActivitiesScreen() {
         </Link>
       </ScreenTitle>
 
-      {isActivitiesLoaded && (
-        <ActivitiesList
-          isError={isActivitiesError}
-          isLoading={isActivitiesLoading}
-          activities={activities ?? []}
-        />
-      )}
+      <ActivitiesList
+        isError={isActivitiesError}
+        isLoading={isActivitiesLoading}
+        activities={activities ?? []}
+      />
     </Screen>
   );
 }

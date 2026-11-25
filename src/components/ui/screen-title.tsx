@@ -33,15 +33,3 @@ export function ScreenTitle({
     </View>
   );
 }
-{
-  /* <View
-        style={{
-          flexDirection: "row",
-          alignItems: "center",
-          gap: 24,
-        }}
-      >
-        <BackButton />
-        <AppText variant="title">Архив</AppText>
-      </View> */
-}

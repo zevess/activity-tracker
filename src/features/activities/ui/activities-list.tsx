@@ -1,4 +1,5 @@
 import { Divider } from "@/components/ui/divider";
+import { EmptyScreenMessage } from "@/components/ui/empty-screen-message";
 import { SectionHeader } from "@/components/ui/section-header";
 import { StatusMessage } from "@/components/ui/status-message";
 import { Activity } from "@/data/types/activities.types";
@@ -25,10 +26,16 @@ export function ActivitiesList({
   }
 
   if (isError) {
-    return <StatusMessage text="Список активностей пуст" />;
+    return <StatusMessage text="Ошибка при получении активностей" />;
   }
-  if (activities.length === 0) {
-    return <StatusMessage text="Список активностей пуст" />;
+  if (!activities || activities.length === 0) {
+    return (
+      <EmptyScreenMessage
+        icon="list-outline"
+        title="Список активностей пуст"
+        body="Создайте первую привычку или активность, чтобы отслеживать свои дела и прогрессировать 🎯"
+      />
+    );
   }
 
   return (

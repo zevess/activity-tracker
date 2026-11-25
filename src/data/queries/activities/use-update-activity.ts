@@ -18,6 +18,8 @@ export function useUpdateActivity(id: number) {
           (await scheduleActivityNotification(updatedActivity));
         queryClient.invalidateQueries({ queryKey: ["get activities"] });
         queryClient.invalidateQueries({ queryKey: ["get activity by id", id] });
+        queryClient.invalidateQueries({ queryKey: ["get garden"] });
+
         router.push("/activities");
         appToast.success("Активность изменена");
       },

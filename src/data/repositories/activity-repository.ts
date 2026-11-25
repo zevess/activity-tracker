@@ -519,4 +519,32 @@ export const activityRepository = {
       weeklyCompletionRate,
     };
   },
+
+  async getGarden() {
+    const habits = await db.query.activities.findMany({
+      where: and(
+        eq(activities.isArchived, false),
+        eq(activities.type, "habit"),
+      ),
+    });
+
+    const allLogs = await db
+      .select({ activityId: activityLogs.activityId })
+      .from(activityLogs)
+      .where(eq(activityLogs.status, "done"));
+
+    const countByActivity = new Map<number, number>();
+    allLogs.forEach((log) => {
+      countByActivity.set(
+        log.activityId,
+        (countByActivity.get(log.activityId) || 0) + 1,
+      );
+    });
+
+    return habits.map((habit) => ({
+      id: habit.id,
+      title: habit.title,
+      totalCompletions: countByActivity.get(habit.id) || 0,
+    }));
+  },
 };

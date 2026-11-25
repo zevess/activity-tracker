@@ -45,6 +45,7 @@ export function useCompleteActivity() {
       });
       queryClient.invalidateQueries({ queryKey: ["get missed activities"] });
       queryClient.invalidateQueries({ queryKey: ["get global statistics"] });
+      queryClient.invalidateQueries({ queryKey: ["get garden"] });
 
       router.back();
       appToast.success("Активность выполнена");

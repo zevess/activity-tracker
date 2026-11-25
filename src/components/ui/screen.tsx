@@ -1,6 +1,5 @@
-import { useAppTheme } from "@/theme/theme-provider";
+import { useScreenStyles } from "@/hooks/use-screen-styles";
 import { ScrollView, StyleProp, View, ViewStyle } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 type ScreenProps = {
   children: React.ReactNode;
@@ -9,18 +8,7 @@ type ScreenProps = {
 };
 
 export function Screen({ children, contentStyle, scroll = true }: ScreenProps) {
-  const { colors, spacing } = useAppTheme();
-  const insets = useSafeAreaInsets();
-  const baseContentStyles = [
-    {
-      flexGrow: 1,
-      gap: spacing.lg,
-      padding: spacing.xl,
-      paddingTop: Math.max(insets.top + spacing.md, spacing.xl),
-      paddingBottom: Math.max(insets.bottom + spacing.xl, spacing.xl),
-    },
-    contentStyle,
-  ];
+  const { baseContentStyles, colors } = useScreenStyles(contentStyle);
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>

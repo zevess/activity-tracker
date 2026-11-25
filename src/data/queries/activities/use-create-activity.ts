@@ -14,6 +14,7 @@ export function useCreateActivity() {
     onSuccess: async (createdActivity) => {
       createdActivity && (await scheduleActivityNotification(createdActivity));
       queryClient.invalidateQueries({ queryKey: ["get activities"] });
+      queryClient.invalidateQueries({ queryKey: ["get garden"] });
       router.push("/activities");
       appToast.success("Активность создана");
     },
