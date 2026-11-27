@@ -27,6 +27,7 @@ export default function SettingsScreen() {
           label="Имя"
           sublabel={profile?.name}
         />
+
         {isNameChanging && (
           <UserSettingsForm
             style={{ gap: spacing.sm, padding: spacing.md }}
@@ -34,6 +35,7 @@ export default function SettingsScreen() {
             onSuccess={() => setIsNameChanging(!isNameChanging)}
           />
         )}
+
         <SettingsOption
           onPress={() => router.navigate("/archive")}
           label="Архив"

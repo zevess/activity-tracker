@@ -53,7 +53,7 @@ export function CategoryChip({
       <Ionicons
         name={icon as IconName}
         size={chipIconSize}
-        color={`${colors.text}/30`}
+        color={colors.text}
       />
       <AppText variant={chipTextSize}>{name}</AppText>
     </View>

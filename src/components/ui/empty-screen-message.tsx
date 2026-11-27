@@ -5,12 +5,18 @@ import { AppText } from "./app-text";
 import { IconName } from "./icon";
 
 type EmptyScreenMessageProps = {
-    icon?: IconName;
-    title: string;
-    body?: string;
-}
+  icon?: IconName;
+  title: string;
+  body?: string;
+  children?: React.ReactNode;
+};
 
-export function EmptyScreenMessage({title, icon, body}:EmptyScreenMessageProps) {
+export function EmptyScreenMessage({
+  title,
+  icon,
+  body,
+  children,
+}: EmptyScreenMessageProps) {
   const { spacing, colors } = useAppTheme();
   return (
     <View
@@ -29,6 +35,7 @@ export function EmptyScreenMessage({title, icon, body}:EmptyScreenMessageProps) 
       <AppText variant="body" tone="muted" style={{ textAlign: "center" }}>
         {body}
       </AppText>
+      {children}
     </View>
   );
 }

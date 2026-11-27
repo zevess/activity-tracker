@@ -10,7 +10,7 @@ type UserSettingsFormProps = {
   style?: StyleProp<ViewStyle>;
 };
 
-export async function UserSettingsForm({
+export function UserSettingsForm({
   onSuccess,
   userName,
   style,

@@ -82,7 +82,9 @@ export function GardenTreeCard({
           tone="muted"
           style={{ textAlign: "center", fontSize: 10 }}
         >
-          {treeInfo.currentXP} / {treeInfo.nextLevelXP ?? "MAX"} XP
+          {treeInfo.nextLevelXP !== null
+            ? `${treeInfo.currentXP} / ${treeInfo.nextLevelXP} XP`
+            : "MAX"}
         </AppText>
       </View>
     </Card>

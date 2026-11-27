@@ -37,6 +37,7 @@ export const colors = {
     success: "#16A34A", // Зелёный (успех)
     successSoft: "#DCFCE7",
     danger: "#DC2626", // Красный (ошибка)
+    dangerBright: "#F87171",
     dangerSoft: "#FEE2E2",
 
     // Пастельные (для категорий активностей / типов деревьев)
@@ -91,6 +92,7 @@ export const colors = {
     success: "#4ADE80", // Светло-зелёный
     successSoft: "#1A3A1A",
     danger: "#F87171", // Светло-красный
+    dangerBright: "#F87171",
     dangerSoft: "#3A1A1A",
 
     // Пастельные (тёмные версии для dark темы)

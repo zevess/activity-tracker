@@ -54,6 +54,15 @@ export const priorityOptions = [
   },
 ] satisfies SelectOption<Priority>[];
 
+export const PRIORITY_WEIGHT: Record<Priority, number> = {
+  high: 1,
+  medium: 2,
+  low: 3,
+};
+
+export const getWeight = (priority?: Priority | null): number =>
+  priority ? PRIORITY_WEIGHT[priority] : Infinity;
+
 export const activityStatusOptions = [
   {
     value: "done",
@@ -110,9 +119,8 @@ export type CreateActivityInput = {
   priority?: Priority | null;
 };
 
-
 export type GardenActivity = {
   id: number;
   title: string;
   totalCompletions: number;
-}
+};

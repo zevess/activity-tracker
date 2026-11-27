@@ -49,18 +49,23 @@ export function GardenTree({ totalCompletions }: { totalCompletions: number }) {
           />
         </View>
 
-        <AppText variant="body" tone="muted">
-          {treeInfo.currentXP} / {treeInfo.nextLevelXP ?? "MAX"} XP
-        </AppText>
-
         {treeInfo.nextLevelXP !== null && (
-          <AppText variant="body">
-            Осталось{" "}
-            <AppText variant="body" style={{ fontWeight: "800" }}>
-              {treeInfo.nextLevelXP - treeInfo.currentXP}
-            </AppText>{" "}
-            выполнений для перехода на следующий уровень
-          </AppText>
+          <>
+            <AppText variant="body" tone="muted">
+              {treeInfo.currentXP} / {treeInfo.nextLevelXP ?? "MAX"} XP
+            </AppText>
+
+            <AppText variant="body">
+              Осталось{" "}
+              <AppText variant="body" style={{ fontWeight: "800" }}>
+                {treeInfo.nextLevelXP - treeInfo.currentXP}
+              </AppText>{" "}
+              выполнений для перехода на следующий уровень
+            </AppText>
+          </>
+        )}
+        {treeInfo.nextLevelXP === null && (
+          <AppText variant="body">Ваше дерево выросло!</AppText>
         )}
       </View>
     </View>

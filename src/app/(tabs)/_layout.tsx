@@ -14,6 +14,13 @@ export default function TabsLayout() {
         tabBarLabelStyle: {
           fontSize: spacing.md,
         },
+        tabBarShowLabel: false,
+        tabBarStyle: {
+          alignItems: "center",
+          height: 80,
+          paddingBottom: 10,
+          paddingTop: 10,
+        },
       }}
     >
       {tabs.map(({ name, title, icon }) => (

@@ -2,7 +2,7 @@ import { Divider } from "@/components/ui/divider";
 import { EmptyScreenMessage } from "@/components/ui/empty-screen-message";
 import { SectionHeader } from "@/components/ui/section-header";
 import { StatusMessage } from "@/components/ui/status-message";
-import { Activity } from "@/data/types/activities.types";
+import { Activity, getWeight } from "@/data/types/activities.types";
 import { View } from "react-native";
 import { ActivityCard } from "./activity-card";
 
@@ -19,8 +19,11 @@ export function ActivitiesList({
   isError,
   isUpcoming = false,
 }: ActivitiesListProps) {
-  const oneOffs = activities.filter((activity) => activity.type === "one_off");
+  const oneOffs = activities
+    .filter((activity) => activity.type === "one_off")
+    .sort((a, b) => getWeight(a.priority) - getWeight(b.priority));
   const habits = activities.filter((acitivity) => acitivity.type === "habit");
+
   if (isLoading) {
     return <StatusMessage isLoading />;
   }

@@ -7,6 +7,7 @@ import { View } from "react-native";
 import { AppText } from "../../../components/ui/app-text";
 import { Card } from "../../../components/ui/card";
 import { CategoryChip } from "../../categories/ui/category-chip";
+import { PriorityChip } from "./priority-chip";
 
 type ActivityCardProps = {
   activity: Activity;
@@ -82,13 +83,16 @@ export function ActivityCard({ activity }: ActivityCardProps) {
             )}
           </View>
         </View>
-        {activity.category && (
-          <CategoryChip
-            name={activity.category?.name}
-            icon={activity.category?.icon}
-            color={activity.category?.color}
-          />
-        )}
+        <View style={{ flexDirection: "row", gap: spacing.sm }}>
+          {activity.priority && <PriorityChip value={activity.priority} />}
+          {activity.category && (
+            <CategoryChip
+              name={activity.category?.name}
+              icon={activity.category?.icon}
+              color={activity.category?.color}
+            />
+          )}
+        </View>
       </View>
     </Card>
   );
