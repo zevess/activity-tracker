@@ -28,14 +28,16 @@ export function NotificationProvider({
     if (notificationResponse?.notification.request.content.data?.activityId) {
       const id =
         notificationResponse.notification.request.content.data.activityId;
-      router.push(`/activity/${id}`);
+      router.push("/activities");
+      // router.push(`/activity/${id}`);
     }
     responseListener.current =
       Notifications.addNotificationResponseReceivedListener((response) => {
         const activityId =
           response.notification.request.content.data?.activityId;
         if (activityId) {
-          router.push(`/activity/${activityId}`);
+          router.push("/activities");
+          // router.push(`/activity/${activityId}`);
         }
       });
 
