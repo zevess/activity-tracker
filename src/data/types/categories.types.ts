@@ -13,32 +13,32 @@ export type CategoryOption = Category & {
 export const DEFAULT_CATEGORIES: Category[] = [
   {
     name: "Здоровье",
-    color: "#D1FAE5",
+    color: "mint",
     icon: "heart",
   },
   {
     name: "Учеба",
-    color: "#E9D5FF",
+    color: "lavender",
     icon: "book",
   },
   {
     name: "Работа",
-    color: "#FED7AA",
+    color: "peach",
     icon: "briefcase",
   },
   {
     name: "Финансы",
-    color: "#FEF9C3",
+    color: "lemon",
     icon: "wallet",
   },
   {
     name: "Дом",
-    color: "#CFFAFE",
+    color: "aqua",
     icon: "home",
   },
   {
     name: "Другое",
-    color: "#F3F4F6",
+    color: "gray",
     icon: "ellipse",
   },
 ] as const;

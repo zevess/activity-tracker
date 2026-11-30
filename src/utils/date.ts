@@ -1,4 +1,5 @@
 import { daysOptions } from "@/data/types/days.types";
+import { format } from "date-fns";
 
 export function getTomorrowDate() {
   const tomorrow = new Date();
@@ -30,4 +31,10 @@ export function getTimeDifference(reminderTime?: string | null) {
   const timeDifference = currentTIme.getTime() - date.getTime();
   const diffInHours = Math.floor(timeDifference / (1000 * 60 * 60));
   return diffInHours;
+}
+
+export function getTodayFormated() {
+  const now = new Date();
+  const todayStr = format(now, "yyyy-MM-dd");
+  return {now, todayStr};
 }

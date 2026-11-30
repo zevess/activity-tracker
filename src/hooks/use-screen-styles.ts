@@ -36,5 +36,6 @@ export function useScreenStyles(contentStyle?: StyleProp<ViewStyle>) {
     scrollContentStyles,
     colors,
     spacing,
+    insets,
   };
 }

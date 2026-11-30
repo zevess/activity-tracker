@@ -16,7 +16,10 @@ import { daysOptions } from "@/data/types/days.types";
 import { getDefaultCategory } from "@/features/categories/lib/get-default-category";
 import { useConfirmDialog } from "@/hooks/use-confirm-dialog";
 import { defaultInitialData } from "@/hooks/use-initial-data";
+import { getTodayFormated } from "@/utils/date";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { isBefore } from "date-fns";
+import * as Haptics from "expo-haptics";
 import { useEffect, useRef } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { TextInput, View } from "react-native";
@@ -46,6 +49,7 @@ export function ActivityForm({
   const { categories } = useGetCategories();
   const { dialogProps, openDialog } = useConfirmDialog();
   const defaultCategory = getDefaultCategory(categories);
+  const { todayStr } = getTodayFormated();
 
   const {
     control,
@@ -53,6 +57,7 @@ export function ActivityForm({
     watch,
     reset,
     setFocus,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<CreateActivitySchema>({
     resolver: zodResolver(createActivitySchema),
@@ -71,6 +76,14 @@ export function ActivityForm({
 
   function onSubmit(data: CreateActivitySchema) {
     const payload = getActivityPayload(data, defaultCategory);
+
+    const isDueDateBefore = payload.dueDate
+      ? isBefore(payload.dueDate, todayStr)
+      : false;
+    if (isDueDateBefore) {
+      setError("dueDate", { message: "Дата должна быть не раньше сегодня" });
+      return;
+    }
     if (mode === "create") {
       createActivity(payload);
     }
@@ -93,6 +106,7 @@ export function ActivityForm({
 
   function onError(errors: any) {
     console.error(errors);
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
     if (errors.title) {
       setFocus("title");
       titleInputRef.current?.focus();
@@ -209,6 +223,7 @@ export function ActivityForm({
                   label="Дата"
                   value={value ?? ""}
                   onChange={onChange}
+                  error={errors.dueDate?.message}
                 />
               )}
             />

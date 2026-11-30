@@ -5,6 +5,7 @@ import { appToast } from "@/lib/toast/app-toast";
 import { cancelActivityNotifications } from "@/utils/schedule-notifications";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
+import * as Haptics from "expo-haptics";
 import { useRouter } from "expo-router";
 
 export function useCompleteActivity() {
@@ -46,13 +47,15 @@ export function useCompleteActivity() {
       queryClient.invalidateQueries({ queryKey: ["get missed activities"] });
       queryClient.invalidateQueries({ queryKey: ["get global statistics"] });
       queryClient.invalidateQueries({ queryKey: ["get garden"] });
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
 
       router.back();
       appToast.success("Активность выполнена");
     },
     onError: (error) => {
       console.error(error);
-      appToast.error("Ошибка при отметке");
+      appToast.error("Ошибка при выполнении");
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
     },
   });
   return { completeActivity, isActivityCompleting, isCompleteError };

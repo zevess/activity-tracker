@@ -6,6 +6,7 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { useGetCompletedActivitiesToday } from "@/data/queries/activities/use-get-completed-activities-today";
 import { useGetMissedActivities } from "@/data/queries/activities/use-get-missed-activities";
 import { useGetUpcomingActivities } from "@/data/queries/activities/use-get-upcoming-activities";
+import { getTodayFormated } from "@/utils/date";
 import { format } from "date-fns";
 import { Link } from "expo-router";
 import { View } from "react-native";
@@ -13,8 +14,7 @@ import { ActivityCard } from "./activity-card";
 import { MissedActivities } from "./missed-activities";
 
 export function ActivitiesSections() {
-  const date = new Date();
-  const todayStr = format(date, "yyyy-MM-dd");
+  const { todayStr } = getTodayFormated();
   const { upcomingActivities } = useGetUpcomingActivities();
   const { missedActivities } = useGetMissedActivities();
   const { completedToday } = useGetCompletedActivitiesToday();

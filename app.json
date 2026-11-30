@@ -1,10 +1,10 @@
 {
   "expo": {
-    "name": "activity-tracker",
-    "slug": "activity-tracker",
+    "name": "Rostok - трекер активности",
+    "slug": "rostok-activity-tracker",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/tree-icon.png",
     "scheme": "activitytracker",
     "userInterfaceStyle": "automatic",
     "ios": {
@@ -18,7 +18,7 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.anonymous.activitytracker"
+      "package": "com.anonymous.rostokactivitytracker"
     },
     "web": {
       "output": "static",
@@ -29,8 +29,8 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
+          "backgroundColor": "#FAFCF8",
+          "image": "./assets/images/tree-splash-icon.png",
           "imageWidth": 76
         }
       ],

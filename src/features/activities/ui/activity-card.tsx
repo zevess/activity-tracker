@@ -1,6 +1,7 @@
 import { Activity } from "@/data/types/activities.types";
 import { useAppTheme } from "@/theme/theme-provider";
 import { getConvertedDays, getFormatedDate } from "@/utils/date";
+import { getThemeColor } from "@/utils/get-theme-color";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useRouter } from "expo-router";
 import { View } from "react-native";
@@ -15,7 +16,7 @@ type ActivityCardProps = {
 
 export function ActivityCard({ activity }: ActivityCardProps) {
   const router = useRouter();
-  const { colors, spacing, motion } = useAppTheme();
+  const { colors, spacing, motion, resolvedTheme } = useAppTheme();
   const filteredDays = getConvertedDays(
     Array.isArray(activity.targetDays) ? activity.targetDays : null,
   );
@@ -44,6 +45,7 @@ export function ActivityCard({ activity }: ActivityCardProps) {
           flexDirection: "row",
           justifyContent: "space-between",
           alignItems: "center",
+          gap: spacing.sm,
         }}
       >
         <View
@@ -89,7 +91,7 @@ export function ActivityCard({ activity }: ActivityCardProps) {
             <CategoryChip
               name={activity.category?.name}
               icon={activity.category?.icon}
-              color={activity.category?.color}
+              color={getThemeColor(activity.category?.color, resolvedTheme)}
             />
           )}
         </View>

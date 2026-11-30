@@ -1,5 +1,6 @@
 import { CategoryOption } from "@/data/types/categories.types";
 import { useAppTheme } from "@/theme/theme-provider";
+import { getThemeColor } from "@/utils/get-theme-color";
 import { Pressable, View } from "react-native";
 import { AppText } from "../../../components/ui/app-text";
 import { CategoryChip } from "./category-chip";
@@ -17,7 +18,7 @@ export function CategoryPicker({
   value,
   onChange,
 }: CategoryPickerProps) {
-  const { colors, spacing, radius } = useAppTheme();
+  const { colors, spacing, radius, resolvedTheme } = useAppTheme();
   return (
     <View style={{ gap: spacing.sm }}>
       {label && <AppText variant="caption">{label}</AppText>}
@@ -43,7 +44,7 @@ export function CategoryPicker({
               <CategoryChip
                 icon={option.icon}
                 name={option.name}
-                color={option.color}
+                color={getThemeColor(option.color, resolvedTheme)}
                 pressable
                 isPressed={isActive}
                 size="lg"

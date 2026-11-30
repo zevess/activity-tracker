@@ -8,10 +8,17 @@ type ScreenProps = {
 };
 
 export function Screen({ children, contentStyle, scroll = true }: ScreenProps) {
-  const { baseContentStyles, colors } = useScreenStyles(contentStyle);
+  const { baseContentStyles, colors, insets } = useScreenStyles(contentStyle);
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.background }}>
+    <View
+      style={{
+        flex: 1,
+        backgroundColor: colors.background,
+        paddingTop: insets.top,
+        paddingBottom: insets.bottom,
+      }}
+    >
       {scroll ? (
         <ScrollView
           contentInsetAdjustmentBehavior="automatic"

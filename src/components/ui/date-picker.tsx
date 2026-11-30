@@ -5,16 +5,30 @@ import { AppText } from "./app-text";
 
 export type DatePickerProps = {
   label?: string;
+  error?: string;
   value: string;
   onChange: (date: string) => void;
 };
 
-export function DatePickerWrapper({ label, value, onChange }: DatePickerProps) {
+export function DatePickerWrapper({
+  label,
+  error,
+  value,
+  onChange,
+}: DatePickerProps) {
   const { colors, spacing, radius } = useAppTheme();
 
   return (
     <View style={{ gap: spacing.sm }}>
-      {label && <AppText variant="caption">{label}</AppText>}
+      <View style={{ flexDirection: "row", gap: spacing.sm }}>
+        {label && <AppText variant="caption">{label}</AppText>}
+        {error && (
+          <AppText variant="caption" tone="danger">
+            {error}
+          </AppText>
+        )}
+      </View>
+
       <View
         style={{
           borderWidth: 1,
@@ -30,6 +44,9 @@ export function DatePickerWrapper({ label, value, onChange }: DatePickerProps) {
           locale="ru"
           date={value}
           onDateChanged={({ date }) => onChange(date)}
+          itemTextStyle={{
+            color: colors.text,
+          }}
         />
       </View>
     </View>

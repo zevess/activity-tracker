@@ -3,6 +3,7 @@ import { CreateActivityInput } from "@/data/types/activities.types";
 import { appToast } from "@/lib/toast/app-toast";
 import { scheduleActivityNotification } from "@/utils/schedule-notifications";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import * as Haptics from "expo-haptics";
 import { useRouter } from "expo-router";
 
 export function useUpdateActivity(id: number) {
@@ -19,13 +20,14 @@ export function useUpdateActivity(id: number) {
         queryClient.invalidateQueries({ queryKey: ["get activities"] });
         queryClient.invalidateQueries({ queryKey: ["get activity by id", id] });
         queryClient.invalidateQueries({ queryKey: ["get garden"] });
-
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
         router.push("/activities");
         appToast.success("Активность изменена");
       },
       onError: (error) => {
         console.error(error);
         appToast.error("Ошибка при изменении");
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
       },
     });
   return { updateActivity, isActivityUpdatingError };

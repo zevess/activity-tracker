@@ -52,6 +52,7 @@ export const colors = {
     golden: "#eab308",
     citrus: "#f97316",
     transparent: "transparent",
+    default: "#F3F4F6",
   },
 
   dark: {
@@ -107,5 +108,9 @@ export const colors = {
     golden: "#eab308",
     citrus: "#f97316",
     transparent: "transparent",
+    default: "#374151",
   },
 } as const;
+
+export type ColorName = keyof typeof colors.light;
+export type ThemeMode = keyof typeof colors;

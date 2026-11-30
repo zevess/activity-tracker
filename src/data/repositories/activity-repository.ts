@@ -1,6 +1,7 @@
 import { calculateCompletionRate } from "@/features/activities/lib/calculate-completion-rate";
 import { calculateStreaks } from "@/features/activities/lib/calculate-streaks";
 import { transformActivity } from "@/features/activities/lib/transform-activity";
+import { getTodayFormated } from "@/utils/date";
 import { getMissedDays } from "@/utils/get-missed-days";
 import { getNextHabitDueDate } from "@/utils/get-next-habit-due-date";
 import {
@@ -189,8 +190,7 @@ export const activityRepository = {
 
   async getCompletedToday() {
     try {
-      const now = new Date();
-      const todayStr = format(now, "yyyy-MM-dd");
+      const { todayStr, now } = getTodayFormated();
       const allActivities = await db.query.activities.findMany({
         where: eq(activities.isArchived, false),
         with: {
@@ -221,8 +221,7 @@ export const activityRepository = {
 
   async getUpcoming(limit: number = 5) {
     try {
-      const now = new Date();
-      const todayStr = format(now, "yyyy-MM-dd");
+      const { now, todayStr } = getTodayFormated();
 
       const todayLogs = await db
         .select({ activityId: activityLogs.activityId })
@@ -422,10 +421,9 @@ export const activityRepository = {
   },
 
   async getGlobalStatistics() {
-    const now = new Date();
+    const { now, todayStr } = getTodayFormated();
     const weekAgo = subDays(now, 7);
     const weekAgoStr = format(weekAgo, "yyyy-MM-dd");
-    const todayStr = format(now, "yyyy-MM-dd");
 
     const activeHabits = await db
       .select()

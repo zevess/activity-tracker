@@ -3,6 +3,7 @@ import { Activity } from "@/data/types/activities.types";
 import { CategoryChip } from "@/features/categories/ui/category-chip";
 import { useAppTheme } from "@/theme/theme-provider";
 import { getConvertedDays, getFormatedDate } from "@/utils/date";
+import { getThemeColor } from "@/utils/get-theme-color";
 import { format } from "date-fns";
 import { StyleProp, View, ViewStyle } from "react-native";
 import { getFormatedPriority } from "../lib/get-formated-priority";
@@ -16,7 +17,7 @@ export function ActivityScreenDetails({
   activity,
   style,
 }: ActivityScreenDetailsProps) {
-  const { spacing } = useAppTheme();
+  const { spacing, resolvedTheme } = useAppTheme();
   const filteredDays = getConvertedDays(
     Array.isArray(activity?.targetDays) ? activity.targetDays : null,
   );
@@ -30,7 +31,6 @@ export function ActivityScreenDetails({
     <View
       style={{
         gap: spacing.xl,
-        // flex: 1,
       }}
     >
       <View style={{ alignItems: "center" }}>
@@ -39,7 +39,7 @@ export function ActivityScreenDetails({
             size="lg"
             name={activity.category.name}
             icon={activity.category.icon}
-            color={activity.category.color}
+            color={getThemeColor(activity.category.color, resolvedTheme)}
           />
         )}
       </View>

@@ -1,9 +1,9 @@
 import { useAppTheme } from "@/theme/theme-provider";
 import WheelPicker, {
-    type PickerItem,
-    useOnPickerValueChangedEffect,
-    usePickerControl,
-    withPickerControl,
+  type PickerItem,
+  useOnPickerValueChangedEffect,
+  usePickerControl,
+  withPickerControl,
 } from "@quidone/react-native-wheel-picker";
 import { View } from "react-native";
 import { AppText } from "./app-text";
@@ -66,6 +66,9 @@ export function TimePicker({ label, value, onChange }: TimePickerProps) {
           value={currentHour}
           width={"40%"}
           enableScrollByTapOnItem={true}
+          itemTextStyle={{
+            color: colors.text,
+          }}
         />
         <AppText variant="title">:</AppText>
         <ControlPicker
@@ -75,6 +78,9 @@ export function TimePicker({ label, value, onChange }: TimePickerProps) {
           value={currentMinute}
           width={"40%"}
           enableScrollByTapOnItem={true}
+          itemTextStyle={{
+            color: colors.text,
+          }}
         />
       </View>
     </View>
