@@ -25,7 +25,7 @@ export function RadioButtonGroup<T extends string>({
         style={{
           flexDirection: "row",
           flexWrap: "wrap",
-          justifyContent: "space-between",
+          // justifyContent: "space-between",
           width: "100%",
           gap: spacing.md,
         }}
@@ -38,7 +38,8 @@ export function RadioButtonGroup<T extends string>({
               key={option.value}
               style={{
                 flexGrow: 1,
-                maxWidth: "48%",
+                width: "48%",
+                // maxWidth: "44%",
                 alignItems: "center",
                 flexDirection: "row",
                 paddingVertical: spacing.lg,

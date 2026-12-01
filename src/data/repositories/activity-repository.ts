@@ -283,7 +283,10 @@ export const activityRepository = {
             isOverdue,
           };
         })
-        .filter((a): a is NonNullable<typeof a> => a !== null);
+        .filter(
+          (a): a is NonNullable<typeof a> =>
+            a !== null && a.isOverdue === false,
+        );
 
       enriched.sort((a, b) => {
         if (a.isOverdue !== b.isOverdue) {
@@ -299,13 +302,10 @@ export const activityRepository = {
 
   async getMissed(limit: number = 10) {
     try {
-      const now = new Date();
+      const { now, todayStr } = getTodayFormated();
       const weekAgo = subDays(now, 7);
-      const habits = await db.query.activities.findMany({
-        where: and(
-          eq(activities.isArchived, false),
-          eq(activities.type, "habit"),
-        ),
+      const allActivities = await db.query.activities.findMany({
+        where: eq(activities.isArchived, false),
         with: {
           category: true,
         },
@@ -332,35 +332,50 @@ export const activityRepository = {
         logsByActivity.set(log.activityId, existing);
       });
 
-      const missedHabits = habits
-        .map((habit) => {
-          const targetDays = habit.targetDays
-            ? (JSON.parse(habit.targetDays) as number[])
-            : [];
-          const completedDates = logsByActivity.get(habit.id) || [];
+      const missedActivities = allActivities
+        .map((activity) => {
+          if (activity.type === "habit") {
+            const targetDays = activity.targetDays
+              ? (JSON.parse(activity.targetDays) as number[])
+              : [];
+            const completedDates = logsByActivity.get(activity.id) || [];
 
-          const { count, lastMissedDate } = getMissedDays({
-            targetDays,
-            createdAt: habit.createdAt,
-            completedDates,
-            now,
-          });
-
-          if (count > 0) {
-            return {
-              ...habit,
+            const { count, lastMissedDate } = getMissedDays({
               targetDays,
-              missedCount: count,
-              lastMissedDate,
+              createdAt: activity.createdAt,
+              completedDates,
+              now,
+            });
+
+            if (count > 0) {
+              return {
+                ...activity,
+                targetDays,
+                missedCount: count,
+                lastMissedDate,
+              };
+            }
+          }
+          if (
+            activity.type === "one_off" &&
+            activity.dueDate &&
+            isBefore(activity.dueDate, todayStr)
+          ) {
+            return {
+              ...activity,
+              targetDays: null,
+              missedCount: 1,
+              lastMissedDate: new Date(activity.dueDate),
             };
           }
+
           return null;
         })
         .filter((h): h is NonNullable<typeof h> => h !== null);
 
-      missedHabits.sort((a, b) => b.missedCount - a.missedCount);
+      missedActivities.sort((a, b) => b.missedCount - a.missedCount);
 
-      return missedHabits.slice(0, limit);
+      return missedActivities.slice(0, limit);
     } catch (error) {
       console.error(error);
     }

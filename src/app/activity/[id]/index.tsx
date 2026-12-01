@@ -41,6 +41,7 @@ export default function ActivityScreen() {
         showsVerticalScrollIndicator={false}
       >
         <ScreenTitle
+          variant="title"
           withBack
           title={activityType?.label ? activityType.label : ""}
         >

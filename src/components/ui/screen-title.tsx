@@ -28,7 +28,9 @@ export function ScreenTitle({
       ]}
     >
       {withBack && <BackButton />}
-      <AppText variant={variant}>{title}</AppText>
+      <AppText style={{ flexShrink: 1 }} variant={variant}>
+        {title}
+      </AppText>
       {children}
     </View>
   );

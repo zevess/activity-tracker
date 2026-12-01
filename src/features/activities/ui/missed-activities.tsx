@@ -19,6 +19,8 @@ export function MissedActivities({ missedActivities }: MissedActivitiesProps) {
           <View
             style={{
               flexDirection: "row",
+              flexWrap: "wrap",
+              gap: spacing.sm,
               justifyContent: "space-between",
               alignItems: "center",
             }}

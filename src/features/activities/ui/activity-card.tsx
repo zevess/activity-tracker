@@ -46,6 +46,7 @@ export function ActivityCard({ activity }: ActivityCardProps) {
           justifyContent: "space-between",
           alignItems: "center",
           gap: spacing.sm,
+          flexWrap: "wrap",
         }}
       >
         <View
@@ -85,7 +86,14 @@ export function ActivityCard({ activity }: ActivityCardProps) {
             )}
           </View>
         </View>
-        <View style={{ flexDirection: "row", gap: spacing.sm }}>
+        <View
+          style={{
+            flexDirection: "row",
+            flexGrow: 1,
+            gap: spacing.sm,
+            justifyContent: activity.priority ? "space-between" : "flex-end",
+          }}
+        >
           {activity.priority && <PriorityChip value={activity.priority} />}
           {activity.category && (
             <CategoryChip
