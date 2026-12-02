@@ -359,7 +359,8 @@ export const activityRepository = {
           if (
             activity.type === "one_off" &&
             activity.dueDate &&
-            isBefore(activity.dueDate, todayStr)
+            isBefore(activity.dueDate, todayStr) &&
+            activity.completedAt === null
           ) {
             return {
               ...activity,
