@@ -10,7 +10,7 @@ export function AppText({
   variant = "body",
   tone = "default",
   style,
-  selectable = true,
+  selectable = false,
   ...props
 }: AppTextProps) {
   const { colors, typography } = useAppTheme();
