@@ -32,7 +32,7 @@ export function CategoryChip({
     justifyContent: "space-between",
     padding: spacing.sm,
     paddingHorizontal: spacing.md,
-    gap: spacing.md,
+    gap: spacing.sm,
     backgroundColor: color,
     borderRadius: radius.xl,
   };
@@ -41,7 +41,6 @@ export function CategoryChip({
     alignItems: "center",
     flexDirection: "row",
     padding: spacing.md,
-    // paddingHorizontal: spacing.md,
     gap: spacing.sm,
     backgroundColor: isPressed ? color : colors.surface,
     borderRadius: radius.md,

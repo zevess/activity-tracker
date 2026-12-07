@@ -1,5 +1,6 @@
 import { appStorage } from "@/lib/storage/app-storage";
 import { DarkTheme, DefaultTheme, ThemeProvider } from "expo-router";
+import * as SystemUI from "expo-system-ui";
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { useColorScheme } from "react-native";
 import { colors } from "./colors";
@@ -58,6 +59,10 @@ export function AppThemeProvider({ children }: { children: React.ReactNode }) {
     }),
     [mode, resolvedTheme],
   );
+
+  useEffect(() => {
+    void SystemUI.setBackgroundColorAsync(value.colors.background);
+  }, [value.colors.background]);
 
   const navigationTheme = {
     ...(resolvedTheme === "dark" ? DarkTheme : DefaultTheme),

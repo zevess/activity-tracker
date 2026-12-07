@@ -1,20 +1,20 @@
 import { useAppTheme } from "@/theme/theme-provider";
 import { useRef, useState } from "react";
 import {
-    Dimensions,
-    FlatList,
-    Modal,
-    Pressable,
-    TouchableOpacity,
-    View,
-    ViewStyle,
+  Dimensions,
+  FlatList,
+  Modal,
+  Pressable,
+  TouchableOpacity,
+  View,
+  ViewStyle,
 } from "react-native";
 import { AppText } from "./app-text";
 
-export type DropdownOption<T>={
-    label: string,
-    value: T
-}
+export type DropdownOption<T> = {
+  label: string;
+  value: T;
+};
 
 type DropdownProps<T> = {
   data: DropdownOption<T>[];
@@ -45,7 +45,7 @@ export function Dropdown<T extends string | number>({
   const triggerRef = useRef<View>(null);
   const selectedValue = value !== undefined ? value : internalValue;
 
-  const selectedOption = data.find((item)=>item.value===selectedValue)
+  const selectedOption = data.find((item) => item.value === selectedValue);
 
   const openDropdown = () => {
     triggerRef.current?.measureInWindow((x, y, width, height) => {

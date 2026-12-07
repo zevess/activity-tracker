@@ -1,4 +1,5 @@
 import { AppText } from "@/components/ui/app-text";
+import { EmptyScreenMessage } from "@/components/ui/empty-screen-message";
 import { StatusMessage } from "@/components/ui/status-message";
 import { useGetGlobalStatistics } from "@/data/queries/activities/use-get-global-statistics";
 import { useAppTheme } from "@/theme/theme-provider";
@@ -17,7 +18,13 @@ export function ActivitiesGlobalStats() {
     return <StatusMessage isLoading />;
   }
   if (globalStats?.activeHabitsCount === 0) {
-    return <StatusMessage text="Добавьте привычки чтобы получить статистику" />;
+    return (
+      <EmptyScreenMessage
+        icon="stats-chart"
+        title="Статистика отсутствует"
+        body="Выполняйте привычки и активности, чтобы следить за своих прогрессом 🏆"
+      />
+    );
   }
   return (
     <View style={{ gap: spacing.lg }}>

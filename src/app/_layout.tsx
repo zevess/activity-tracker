@@ -11,7 +11,7 @@ export default function RootLayout() {
       <GestureHandlerRootView style={{ flex: 1 }}>
         <AppProviders>
           <SafeAreaProvider>
-            <SafeAreaView edges={["top"]} style={{ flex: 1 }}>
+            <SafeAreaView edges={["top", "bottom"]} style={{ flex: 1 }}>
               <Stack screenOptions={{ headerShown: false }} />
               <AppToaster />
             </SafeAreaView>

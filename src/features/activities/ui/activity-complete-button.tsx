@@ -47,7 +47,8 @@ export function ActivityCompleteButton({
       pointerEvents="box-none"
       style={{
         position: "absolute",
-        bottom: insets.bottom,
+        bottom: 16,
+        // bottom: insets.bottom,
         left: 0,
         right: 0,
         paddingHorizontal: spacing.xl,
@@ -79,7 +80,10 @@ export function ActivityCompleteButton({
             opacity: motion.opacity.pressed,
           }}
         >
-          <AppText style={{ alignSelf: "center" }} tone="muted" variant="title">
+          <AppText
+            style={{ alignSelf: "center", fontWeight: "900" }}
+            tone="muted"
+          >
             {shouldShowCompletedMessage && "Выполнено"}
             {shouldShowNotScheduledMessage && "День еще не наступил"}
             {shouldShowArchivedMessage && "Архивировано"}

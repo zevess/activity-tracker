@@ -21,8 +21,8 @@ export function PriorityChip({ value, size = "sm" }: PriorityChipProps) {
     value === "high"
       ? colors.dangerBright
       : value === "medium"
-        ? colors.lavender
-        : colors.mint;
+        ? colors.infoSoft
+        : colors.successSoft;
 
   return (
     <View
