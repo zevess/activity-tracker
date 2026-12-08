@@ -444,9 +444,7 @@ export const activityRepository = {
     const activeHabits = await db
       .select()
       .from(activities)
-      .where(
-        and(eq(activities.isArchived, false), eq(activities.type, "habit")),
-      );
+      .where(and(eq(activities.isArchived, false)));
 
     const allLogs = await db
       .select({

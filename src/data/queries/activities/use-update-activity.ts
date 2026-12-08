@@ -21,7 +21,7 @@ export function useUpdateActivity(id: number) {
         queryClient.invalidateQueries({ queryKey: ["get activity by id", id] });
         queryClient.invalidateQueries({ queryKey: ["get garden"] });
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-        router.push("/activities");
+        router.navigate("/activities");
         appToast.success("Активность изменена");
       },
       onError: (error) => {

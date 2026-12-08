@@ -5,7 +5,6 @@ import { useGetActivityStatus } from "@/data/queries/activities/use-get-activity
 import { Activity } from "@/data/types/activities.types";
 import { useAppTheme } from "@/theme/theme-provider";
 import { View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { activityCompletionStatus } from "../lib/activity-completion-status";
 
 type ActivityCompleteButtonProps = {
@@ -18,7 +17,6 @@ export function ActivityCompleteButton({
   activityId,
 }: ActivityCompleteButtonProps) {
   const { spacing, colors, radius, motion } = useAppTheme();
-  const insets = useSafeAreaInsets();
   const date = new Date();
   const { activityStatus } = useGetActivityStatus(activityId, date);
   const { completeActivity, isActivityCompleting } = useCompleteActivity();
@@ -48,7 +46,6 @@ export function ActivityCompleteButton({
       style={{
         position: "absolute",
         bottom: 16,
-        // bottom: insets.bottom,
         left: 0,
         right: 0,
         paddingHorizontal: spacing.xl,

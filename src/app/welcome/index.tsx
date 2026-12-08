@@ -26,7 +26,7 @@ export default function WelcomeScreen() {
       </AppText>
       <UserSettingsForm
         userName={profile?.name}
-        onSuccess={() => router.navigate("/")}
+        onSuccess={() => router.replace("/")}
         style={{ flex: 1 }}
       />
     </Screen>

@@ -11,8 +11,6 @@ export function useScreenStyles(contentStyle?: StyleProp<ViewStyle>) {
       flexGrow: 1,
       gap: spacing.lg,
       padding: spacing.xl,
-      paddingTop: Math.max(insets.top + spacing.md, spacing.xl),
-      paddingBottom: Math.max(insets.bottom + spacing.xl, spacing.xl),
     },
     contentStyle,
   ];
@@ -28,7 +26,7 @@ export function useScreenStyles(contentStyle?: StyleProp<ViewStyle>) {
   const scrollContentStyles = {
     flexGrow: 1,
     gap: spacing.lg,
-    paddingBottom: insets.bottom + FOOTER_HEIGHT + spacing.lg,
+    paddingBottom: insets.bottom + FOOTER_HEIGHT,
   };
   return {
     baseContentStyles,

@@ -15,8 +15,6 @@ export function Screen({ children, contentStyle, scroll = true }: ScreenProps) {
       style={{
         flex: 1,
         backgroundColor: colors.background,
-        // paddingTop: insets.top,
-        // paddingBottom: insets.bottom,
       }}
     >
       {scroll ? (

@@ -15,6 +15,7 @@ export default function TabsLayout() {
       <StatusBar style={isDark ? "light" : "dark"} />
       <Tabs
         tabBar={(props) => <GlassTabBar {...props} />}
+        backBehavior="initialRoute"
         screenOptions={{
           headerShown: false,
         }}

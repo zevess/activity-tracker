@@ -9,7 +9,7 @@ import { FlatList, View } from "react-native";
 
 export default function GardenScreen() {
   const { spacing, colors } = useAppTheme();
-  const { baseContentStyles } = useScreenStyles();
+  const { baseContentStyles, containerStyles } = useScreenStyles();
 
   const { garden, isGardenError, isGardenLoading, isGardenSuccess } =
     useGetGarden();
@@ -18,11 +18,14 @@ export default function GardenScreen() {
 
   if (!garden || garden.length === 0) {
     return (
-      <EmptyScreenMessage
-        icon="leaf-outline"
-        title="Ваш сад пуст"
-        body="Создайте первую привычку, чтобы вырастить своё первое дерево 🌱"
-      />
+      <View style={baseContentStyles}>
+        <ScreenTitle title="Сад" />
+        <EmptyScreenMessage
+          icon="leaf-outline"
+          title="Ваш сад пуст"
+          body="Создайте первую привычку, чтобы вырастить своё первое дерево 🌱"
+        />
+      </View>
     );
   }
 
