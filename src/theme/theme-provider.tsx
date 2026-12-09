@@ -8,10 +8,25 @@ import { motion } from "./motion";
 import { radius } from "./radius";
 import { spacing } from "./spacing";
 import { typography } from "./typography";
+import { DropdownOption } from "@/components/ui/dropdown";
 
 export type ThemeMode = "system" | "light" | "dark";
 export type ResolvedTheme = "light" | "dark";
 
+export const THEME_OPTIONS: DropdownOption<ThemeMode>[] = [
+  {
+    label: "Системная",
+    value: "system",
+  },
+  {
+    label: "Светлая",
+    value: "light",
+  },
+  {
+    label: "Тёмная",
+    value: "dark",
+  },
+];
 const themePreferenceKey = "theme-mode";
 
 type AppThemeContextValue = {

@@ -36,7 +36,11 @@ export function ActivityCard({ activity }: ActivityCardProps) {
       <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
         <AppText variant="subtitle">{activity.title}</AppText>
         {activity.isCompletedToday && (
-          <Ionicons size={spacing.lg} name="checkmark" color={colors.success} />
+          <Ionicons
+            size={spacing.lg}
+            name="checkmark-done"
+            color={colors.success}
+          />
         )}
       </View>
       <View

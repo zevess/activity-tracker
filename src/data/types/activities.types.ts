@@ -93,6 +93,7 @@ export interface Activity {
   priority: Priority | null;
   completedAt: Date | null;
   archivedAt?: Date | null;
+  createdAt: Date;
   updatedAt: Date | null;
 
   category?: CategoryOption | null;

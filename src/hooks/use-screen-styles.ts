@@ -2,7 +2,10 @@ import { useAppTheme } from "@/theme/theme-provider";
 import { StyleProp, ViewStyle } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-export function useScreenStyles(contentStyle?: StyleProp<ViewStyle>) {
+export function useScreenStyles(
+  contentStyle?: StyleProp<ViewStyle>,
+  includeFooterHeight?: boolean,
+) {
   const { colors, spacing } = useAppTheme();
   const insets = useSafeAreaInsets();
   const FOOTER_HEIGHT = 80;
@@ -11,6 +14,9 @@ export function useScreenStyles(contentStyle?: StyleProp<ViewStyle>) {
       flexGrow: 1,
       gap: spacing.lg,
       padding: spacing.xl,
+      paddingBottom: includeFooterHeight
+        ? insets.bottom + FOOTER_HEIGHT
+        : insets.bottom,
     },
     contentStyle,
   ];
@@ -18,7 +24,7 @@ export function useScreenStyles(contentStyle?: StyleProp<ViewStyle>) {
     {
       flex: 1,
       paddingHorizontal: spacing.xl,
-      paddingTop: Math.max(insets.top + spacing.md, spacing.xl),
+      paddingTop: insets.top,
     },
     contentStyle,
   ];
@@ -35,5 +41,6 @@ export function useScreenStyles(contentStyle?: StyleProp<ViewStyle>) {
     colors,
     spacing,
     insets,
+    FOOTER_HEIGHT,
   };
 }

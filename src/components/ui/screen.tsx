@@ -5,10 +5,19 @@ type ScreenProps = {
   children: React.ReactNode;
   contentStyle?: StyleProp<ViewStyle>;
   scroll?: boolean;
+  includeFooterHeight?: boolean;
 };
 
-export function Screen({ children, contentStyle, scroll = true }: ScreenProps) {
-  const { baseContentStyles, colors, insets } = useScreenStyles(contentStyle);
+export function Screen({
+  children,
+  contentStyle,
+  scroll = true,
+  includeFooterHeight = true,
+}: ScreenProps) {
+  const { baseContentStyles, colors, insets } = useScreenStyles(
+    contentStyle,
+    includeFooterHeight,
+  );
 
   return (
     <View

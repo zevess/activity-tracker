@@ -1,35 +1,32 @@
 import { AppText } from "@/components/ui/app-text";
-import { Dropdown, DropdownOption } from "@/components/ui/dropdown";
+import { Dropdown } from "@/components/ui/dropdown";
 import { Screen } from "@/components/ui/screen";
 import { ScreenTitle } from "@/components/ui/screen-title";
+import { useGetSettings } from "@/data/queries/settings/use-get-settings";
+import { useUpdateSettings } from "@/data/queries/settings/use-update-settings";
 import { useGetUserProfile } from "@/data/queries/user/use-get-user-profile";
+import { SETTINGS_GROUP_OPTIONS } from "@/data/types/settings.types";
 import { SettingsOption } from "@/features/settings/ui/settings-option";
 import { UserSettingsForm } from "@/features/user/ui/user-settings-form";
-import { ThemeMode, useAppTheme } from "@/theme/theme-provider";
+import { THEME_OPTIONS, useAppTheme } from "@/theme/theme-provider";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { View } from "react-native";
 
-const THEME_OPTIONS: DropdownOption<ThemeMode>[] = [
-  {
-    label: "Системная",
-    value: "system",
-  },
-  {
-    label: "Светлая",
-    value: "light",
-  },
-  {
-    label: "Тёмная",
-    value: "dark",
-  },
-];
-
 export default function SettingsScreen() {
   const router = useRouter();
   const { profile } = useGetUserProfile();
+  const { settings } = useGetSettings();
+  const { updateSettings } = useUpdateSettings();
   const { colors, radius, spacing, mode, setMode } = useAppTheme();
   const [isNameChanging, setIsNameChanging] = useState(false);
+
+  function handleGroupChange(value: boolean) {
+    updateSettings({
+      groupActivities: value,
+    });
+  }
+
   return (
     <Screen>
       <ScreenTitle title="Настройки" />
@@ -62,6 +59,13 @@ export default function SettingsScreen() {
         />
         <SettingsOption label="Тема">
           <Dropdown value={mode} data={THEME_OPTIONS} onSelect={setMode} />
+        </SettingsOption>
+        <SettingsOption label="Группировать активности">
+          <Dropdown
+            value={settings?.groupActivities}
+            data={SETTINGS_GROUP_OPTIONS}
+            onSelect={handleGroupChange}
+          />
         </SettingsOption>
       </View>
     </Screen>

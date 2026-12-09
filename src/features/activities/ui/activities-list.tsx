@@ -11,6 +11,7 @@ type ActivitiesListProps = {
   isLoading: boolean;
   isError: boolean;
   isUpcoming?: boolean;
+  isGrouped?: boolean;
 };
 
 export function ActivitiesList({
@@ -18,6 +19,7 @@ export function ActivitiesList({
   isLoading,
   isError,
   isUpcoming = false,
+  isGrouped,
 }: ActivitiesListProps) {
   const oneOffs = activities
     .filter((activity) => activity.type === "one_off")
@@ -36,14 +38,18 @@ export function ActivitiesList({
       <EmptyScreenMessage
         icon="list-outline"
         title="Список активностей пуст"
-        body="Создайте первую привычку или активность, чтобы отслеживать свои дела и прогрессировать 🎯"
+        body="Создайте привычку или активность, чтобы отслеживать свои дела и прогрессировать 🎯"
       />
     );
   }
 
   return (
     <View style={{ gap: 16 }}>
-      {habits.length > 0 && (
+      {isGrouped &&
+        activities.map((activity) => (
+          <ActivityCard key={activity.id} activity={activity} />
+        ))}
+      {!isGrouped && habits.length > 0 && (
         <>
           <View style={{ gap: 12 }}>
             <SectionHeader
@@ -56,7 +62,7 @@ export function ActivitiesList({
           <Divider />
         </>
       )}
-      {oneOffs.length > 0 && (
+      {!isGrouped && oneOffs.length > 0 && (
         <View style={{ gap: 12 }}>
           <SectionHeader
             title={isUpcoming ? "Ближайшие активности" : "Активности"}

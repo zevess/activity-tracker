@@ -9,7 +9,7 @@ export function useGetCategories() {
     isError: isCategoriesError,
   } = useQuery({
     queryKey: ["get all categories"],
-    queryFn: () => categoryRepository.getAll(),
+    queryFn: () => categoryRepository.getAllCategories(),
   });
   return {
     categories,

@@ -20,7 +20,7 @@ import { getTodayFormated } from "@/utils/date";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { isBefore } from "date-fns";
 import * as Haptics from "expo-haptics";
-import { useEffect, useRef } from "react";
+import { ComponentRef, useEffect, useRef } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { TextInput, View } from "react-native";
 import { Button } from "../../../components/ui/button";
@@ -66,7 +66,7 @@ export function ActivityForm({
   });
   const activityType = watch("type");
   const scheduleType = watch("scheduleType");
-  const titleInputRef = useRef<TextInput>(null);
+  const titleInputRef = useRef<ComponentRef<typeof TextInput>>(null);
 
   useEffect(() => {
     if (initialData && activityId) {
@@ -81,6 +81,7 @@ export function ActivityForm({
       ? isBefore(payload.dueDate, todayStr)
       : false;
     if (isDueDateBefore) {
+      setFocus("dueDate");
       setError("dueDate", { message: "Дата должна быть не раньше сегодня" });
       return;
     }
@@ -131,7 +132,7 @@ export function ActivityForm({
         <Controller
           control={control}
           name="title"
-          render={({ field: { onChange, value } }) => (
+          render={({ field: { onChange, value, ref } }) => (
             <Input
               size="lg"
               value={value}
@@ -139,7 +140,7 @@ export function ActivityForm({
               label="Название"
               variant="default"
               error={errors.title?.message}
-              ref={titleInputRef}
+              ref={ref}
             />
           )}
         />
@@ -241,7 +242,7 @@ export function ActivityForm({
       <Button
         disabled={isSubmitting}
         loading={isSubmitting}
-        onPress={handleSubmit(onSubmit, onError)}
+        onPress={() => handleSubmit(onSubmit, onError)()}
         label={mode === "create" ? "Добавить" : "Сохранить"}
       />
       {mode === "edit" && (

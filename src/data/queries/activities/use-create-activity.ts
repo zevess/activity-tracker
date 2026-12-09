@@ -15,6 +15,11 @@ export function useCreateActivity() {
     onSuccess: async (createdActivity) => {
       createdActivity && (await scheduleActivityNotification(createdActivity));
       queryClient.invalidateQueries({ queryKey: ["get activities"] });
+      queryClient.invalidateQueries({ queryKey: ["get upcoming activities"] });
+      queryClient.invalidateQueries({
+        queryKey: ["get completed today activities"],
+      });
+      queryClient.invalidateQueries({ queryKey: ["get missed activities"] });
       queryClient.invalidateQueries({ queryKey: ["get garden"] });
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       router.navigate("/activities");

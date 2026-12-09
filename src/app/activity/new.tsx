@@ -4,7 +4,7 @@ import { ActivityForm } from "@/features/activities/ui/activity-form";
 
 export default function NewActivityScreen() {
   return (
-    <Screen>
+    <Screen includeFooterHeight={false}>
       <ScreenTitle variant="title" withBack title="Новая активность" />
       <ActivityForm mode="create" />
     </Screen>

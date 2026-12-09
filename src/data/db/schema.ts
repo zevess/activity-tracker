@@ -70,6 +70,19 @@ export const userProfile = sqliteTable("user_profile", {
     .default(sql`(unixepoch())`),
 });
 
+export const settings = sqliteTable("settings", {
+  id: integer("id").primaryKey({ autoIncrement: true }).default(1),
+  groupActivities: integer("group_activities", { mode: "boolean" })
+    .notNull()
+    .default(true),
+  createdAt: integer("created_at", { mode: "timestamp" })
+    .notNull()
+    .default(sql`(unixepoch())`),
+  updatedAt: integer("updated_at", { mode: "timestamp" })
+    .notNull()
+    .default(sql`(unixepoch())`),
+});
+
 export const activityLogsRelations = relations(activityLogs, ({ one }) => ({
   activity: one(activities, {
     fields: [activityLogs.activityId],

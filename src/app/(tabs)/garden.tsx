@@ -14,6 +14,8 @@ export default function GardenScreen() {
   const { garden, isGardenError, isGardenLoading, isGardenSuccess } =
     useGetGarden();
 
+  if (isGardenError) return <StatusMessage text="Ошибка при получении сада" />;
+
   if (isGardenLoading) return <StatusMessage isLoading />;
 
   if (!garden || garden.length === 0) {
@@ -23,7 +25,7 @@ export default function GardenScreen() {
         <EmptyScreenMessage
           icon="leaf-outline"
           title="Ваш сад пуст"
-          body="Создайте первую привычку, чтобы вырастить своё первое дерево 🌱"
+          body="Создайте привычку, чтобы вырастить своё дерево 🌱"
         />
       </View>
     );

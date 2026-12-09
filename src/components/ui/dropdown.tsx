@@ -1,10 +1,11 @@
 import { useAppTheme } from "@/theme/theme-provider";
-import { useRef, useState } from "react";
+import { ComponentRef, useRef, useState } from "react";
 import {
   Dimensions,
   FlatList,
   Modal,
   Pressable,
+  StyleProp,
   TouchableOpacity,
   View,
   ViewStyle,
@@ -21,11 +22,11 @@ type DropdownProps<T> = {
   value?: T;
   onSelect?: (item: T) => void;
   placeholder?: string;
-  style?: ViewStyle;
+  style?: StyleProp<ViewStyle>;
   menuWidth?: number;
 };
 
-export function Dropdown<T extends string | number>({
+export function Dropdown<T extends string | number | boolean>({
   data,
   value,
   onSelect,
@@ -42,7 +43,7 @@ export function Dropdown<T extends string | number>({
     width: 0,
   });
 
-  const triggerRef = useRef<View>(null);
+  const triggerRef = useRef<ComponentRef<typeof View>>(null);
   const selectedValue = value !== undefined ? value : internalValue;
 
   const selectedOption = data.find((item) => item.value === selectedValue);

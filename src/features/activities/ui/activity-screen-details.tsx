@@ -7,6 +7,7 @@ import { getThemeColor } from "@/utils/get-theme-color";
 import { format } from "date-fns";
 import { StyleProp, View, ViewStyle } from "react-native";
 import { getFormatedPriority } from "../lib/get-formated-priority";
+import { PriorityChip } from "./priority-chip";
 
 type ActivityScreenDetailsProps = {
   activity?: Activity | null;
@@ -108,11 +109,11 @@ export function ActivityScreenDetails({
           </View>
         )}
         {activity?.priority && (
-          <View>
+          <View style={{ gap: spacing.xs, alignSelf: "flex-start" }}>
             <AppText variant="caption" tone="muted">
               Приоритет
             </AppText>
-            <AppText variant="title">{formatedPriority?.label}</AppText>
+            <PriorityChip size="lg" value={activity.priority} />
           </View>
         )}
       </View>

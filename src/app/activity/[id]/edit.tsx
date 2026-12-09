@@ -17,7 +17,7 @@ export default function EditActivityScreen() {
   }
 
   return (
-    <Screen>
+    <Screen includeFooterHeight={false}>
       <ScreenTitle variant="title" withBack title="Изменить" />
       <ActivityForm
         key={activityId}

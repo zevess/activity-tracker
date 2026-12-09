@@ -2,7 +2,6 @@ import { AppText } from "@/components/ui/app-text";
 import { Button } from "@/components/ui/button";
 import { Collapsible } from "@/components/ui/collapsible";
 import { EmptyScreenMessage } from "@/components/ui/empty-screen-message";
-import { SectionHeader } from "@/components/ui/section-header";
 import { useGetCompletedActivitiesToday } from "@/data/queries/activities/use-get-completed-activities-today";
 import { useGetMissedActivities } from "@/data/queries/activities/use-get-missed-activities";
 import { useGetUpcomingActivities } from "@/data/queries/activities/use-get-upcoming-activities";
@@ -36,7 +35,7 @@ export function ActivitiesSections() {
       <EmptyScreenMessage
         icon="list-outline"
         title="Список активностей пуст"
-        body="Создайте первую привычку или активность, чтобы отслеживать свои дела и прогрессировать 🎯"
+        body="Создайте привычку или активность, чтобы отслеживать свои дела и прогрессировать 🎯"
       >
         <Link href={"/activity/new"} asChild>
           <Button icon="add" label="Создать" />
@@ -47,26 +46,22 @@ export function ActivitiesSections() {
 
   return (
     <View style={{ gap: 16 }}>
-      <SectionHeader title="Сегодняшние активности" />
-      {todayActivities && todayActivities.length > 0 ? (
-        todayActivities.map((activity) => (
-          <View style={{ gap: 12 }} key={activity.id}>
+      <Collapsible title="Сегодняшние активности" defaultOpen>
+        {todayActivities && todayActivities.length > 0 ? (
+          todayActivities.map((activity) => (
             <ActivityCard key={activity.id} activity={activity} />
-          </View>
-        ))
-      ) : (
-        <AppText
-          variant="subtitle"
-          tone="muted"
-          style={{ textAlign: "center", paddingVertical: "33%" }}
-        >
-          Нет активностей на сегодня
-        </AppText>
-      )}
-      <Collapsible
-        title={`Пропущенные: ${missedActivities?.length}`}
-        defaultOpen={missedActivities?.length !== 0}
-      >
+          ))
+        ) : (
+          <AppText
+            variant="subtitle"
+            tone="muted"
+            style={{ textAlign: "center" }}
+          >
+            Нет активностей на сегодня
+          </AppText>
+        )}
+      </Collapsible>
+      <Collapsible title={`Пропущенные: ${missedActivities?.length}`}>
         {missedActivities && missedActivities.length > 0 ? (
           <MissedActivities missedActivities={missedActivities} />
         ) : (

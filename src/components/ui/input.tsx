@@ -1,11 +1,11 @@
 import { useAppTheme } from "@/theme/theme-provider";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { Ref } from "react";
-import { TextInput, TextInputProps, View } from "react-native";
+import { ComponentPropsWithRef } from "react";
+import { TextInput, View } from "react-native";
 import { AppText } from "./app-text";
 import { IconName } from "./icon";
 
-type InputProps = TextInputProps & {
+type InputProps = ComponentPropsWithRef<typeof TextInput> & {
   label?: string;
   variant?: "default" | "filled" | "quiet";
   size?: "sm" | "md" | "lg";
@@ -13,7 +13,6 @@ type InputProps = TextInputProps & {
   rightIcon?: IconName;
   error?: string;
   multiline?: boolean;
-  ref?: Ref<TextInput> | undefined;
 };
 
 export function Input({
@@ -25,7 +24,6 @@ export function Input({
   rightIcon,
   error,
   style,
-  ref,
   ...props
 }: InputProps) {
   const { colors, radius, spacing } = useAppTheme();
@@ -60,7 +58,6 @@ export function Input({
           <Ionicons name={leftIcon} size={18} color={colors.textMuted} />
         ) : null}
         <TextInput
-          ref={ref}
           placeholderTextColor={colors.textMuted}
           multiline={multiline}
           style={[
@@ -70,7 +67,6 @@ export function Input({
               color: colors.text,
               fontSize: inputFontSize,
               fontWeight: inputFontWeight,
-              // fontSize: size === "sm" ? 14 : 15,
             },
             style,
           ]}
