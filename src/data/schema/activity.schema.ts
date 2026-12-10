@@ -1,8 +1,9 @@
+import { isBefore, parseISO, startOfDay } from "date-fns";
 import { z } from "zod";
 import {
-    ACTIVITY_TYPES,
-    PRIORITY,
-    SCHEDULE_TYPES,
+  ACTIVITY_TYPES,
+  PRIORITY,
+  SCHEDULE_TYPES,
 } from "../types/activities.types";
 export const createActivitySchema = z.object({
   title: z.string().min(1, "Название обязательно").max(100),
@@ -26,7 +27,18 @@ export const createActivitySchema = z.object({
     .string()
     .regex(/^\d{4}-\d{2}-\d{2}$/, "Формат ГГГГ-ММ-ДД")
     .optional()
-    .nullable(),
+    .nullable()
+    .refine(
+      (val) => {
+        if (!val) return true;
+        const selectedDate = parseISO(val);
+        const today = startOfDay(new Date());
+        return !isBefore(selectedDate, today);
+      },
+      {
+        message: "Дата должна быть не раньше сегодня",
+      },
+    ),
   priority: z.enum(PRIORITY).optional().nullable(),
 });
 

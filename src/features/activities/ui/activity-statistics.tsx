@@ -13,9 +13,16 @@ export function ActivityStatistics({ activityId }: { activityId: number }) {
   } = useGetActivityStatistics(activityId);
   const { colors, spacing, radius } = useAppTheme();
 
-  if (isStatisticsLoading) {
+  if (isStatisticsError)
+    return (
+      <StatusMessage
+        fullScreen={false}
+        text="Ошибка при получении статистики"
+      />
+    );
+
+  if (isStatisticsLoading)
     return <StatusMessage fullScreen={false} isLoading />;
-  }
 
   return (
     <View style={{ gap: spacing.sm }}>

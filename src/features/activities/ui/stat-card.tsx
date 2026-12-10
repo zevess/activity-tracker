@@ -30,7 +30,7 @@ export function StatCard({ icon, label, color, value }: StatCardProps) {
         style={{
           width: 36,
           height: 36,
-          borderRadius: 18,
+          borderRadius: radius.md,
           backgroundColor: color + "20",
           alignItems: "center",
           justifyContent: "center",

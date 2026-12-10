@@ -1,5 +1,6 @@
 import { Divider } from "@/components/ui/divider";
 import { EditButton } from "@/components/ui/edit-icon";
+import { Screen } from "@/components/ui/screen";
 import { ScreenTitle } from "@/components/ui/screen-title";
 import { SectionHeader } from "@/components/ui/section-header";
 import { StatusMessage } from "@/components/ui/status-message";
@@ -10,14 +11,12 @@ import { ActivityCompleteButton } from "@/features/activities/ui/activity-comple
 import { ActivityScreenDetails } from "@/features/activities/ui/activity-screen-details";
 import { ActivityStatistics } from "@/features/activities/ui/activity-statistics";
 import { GardenTree } from "@/features/garden/ui/garden-tree";
-import { useScreenStyles } from "@/hooks/use-screen-styles";
 import { useAppTheme } from "@/theme/theme-provider";
 import { useLocalSearchParams } from "expo-router";
-import { ScrollView, View } from "react-native";
+import { View } from "react-native";
 
 export default function ActivityScreen() {
   const { spacing } = useAppTheme();
-  const { containerStyles, scrollContentStyles } = useScreenStyles();
   const { id } = useLocalSearchParams();
   const activityId = Number(id);
   const { activity, isActivityLoading, isActivityError } =
@@ -34,12 +33,8 @@ export default function ActivityScreen() {
   }
 
   return (
-    <View style={containerStyles}>
-      <ScrollView
-        style={{ flex: 1 }}
-        contentContainerStyle={scrollContentStyles}
-        showsVerticalScrollIndicator={false}
-      >
+    <View style={{ flex: 1 }}>
+      <Screen>
         <ScreenTitle
           variant="title"
           withBack
@@ -67,7 +62,7 @@ export default function ActivityScreen() {
             </View>
           </View>
         )}
-      </ScrollView>
+      </Screen>
       <ActivityCompleteButton activity={activity} activityId={activityId} />
     </View>
   );

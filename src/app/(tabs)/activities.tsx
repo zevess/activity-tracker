@@ -1,7 +1,9 @@
 import { AppBottomSheetModal } from "@/components/ui/app-bottom-sheet-modal";
+import { EmptyScreenMessage } from "@/components/ui/empty-screen-message";
 import { IconButton } from "@/components/ui/icon-button";
 import { Screen } from "@/components/ui/screen";
 import { ScreenTitle } from "@/components/ui/screen-title";
+import { StatusMessage } from "@/components/ui/status-message";
 import { useGetActivities } from "@/data/queries/activities/use-get-activities";
 import { useSortedActivities } from "@/data/queries/activities/use-sorted-activities";
 import { useGetSettings } from "@/data/queries/settings/use-get-settings";
@@ -30,6 +32,23 @@ export default function ActivitiesScreen() {
     bottomSheetModalRef.current?.present();
   }, []);
 
+  if (isActivitiesLoading) {
+    return <StatusMessage isLoading />;
+  }
+
+  if (isActivitiesError) {
+    return <StatusMessage text="Ошибка при получении активностей" />;
+  }
+  if (!activities || activities.length === 0) {
+    return (
+      <EmptyScreenMessage
+        icon="list-outline"
+        title="Список активностей пуст"
+        body="Создайте привычку или активность, чтобы отслеживать свои дела и прогрессировать 🎯"
+      />
+    );
+  }
+
   return (
     <Screen>
       <ScreenTitle title="Активности">
@@ -56,9 +75,7 @@ export default function ActivitiesScreen() {
       </AppBottomSheetModal>
 
       <ActivitiesList
-        isError={isActivitiesError}
-        isLoading={isActivitiesLoading}
-        activities={sortedActivities ?? []}
+        activities={sortedActivities}
         isGrouped={settings?.groupActivities}
       />
     </Screen>

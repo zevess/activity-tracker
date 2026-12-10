@@ -14,9 +14,11 @@ export function ActivitiesGlobalStats() {
     isGlobalStatsLoaded,
     isGlobalStatsLoading,
   } = useGetGlobalStatistics();
-  if (isGlobalStatsLoading) {
-    return <StatusMessage isLoading />;
-  }
+  if (isGlobalStatsLoading) return <StatusMessage isLoading />;
+
+  if (isGlobalStatsError)
+    return <StatusMessage text="Ошибка при получении статистики" />;
+
   if (globalStats?.activeHabitsCount === 0) {
     return (
       <EmptyScreenMessage
@@ -86,8 +88,8 @@ export function ActivitiesGlobalStats() {
                 backgroundColor:
                   globalStats?.weeklyCompletionRate &&
                   globalStats.weeklyCompletionRate >= 80
-                    ? "#22c55e"
-                    : "#3b82f6",
+                    ? colors.success
+                    : colors.info,
                 borderRadius: radius.sm,
               }}
             />

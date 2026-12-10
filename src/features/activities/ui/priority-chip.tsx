@@ -13,8 +13,6 @@ export function PriorityChip({ value, size = "sm" }: PriorityChipProps) {
   const { spacing, radius, colors } = useAppTheme();
   const formatedPriority = getFormatedPriority(value);
 
-  const chipIconSize =
-    size === "md" ? spacing.xl : size === "lg" ? spacing.xxl : spacing.lg;
   const chipTextSize =
     size === "md" ? "body" : size === "lg" ? "subtitle" : "caption";
   const chipColor =

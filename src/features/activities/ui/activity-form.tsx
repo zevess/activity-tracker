@@ -16,9 +16,7 @@ import { daysOptions } from "@/data/types/days.types";
 import { getDefaultCategory } from "@/features/categories/lib/get-default-category";
 import { useConfirmDialog } from "@/hooks/use-confirm-dialog";
 import { defaultInitialData } from "@/hooks/use-initial-data";
-import { getTodayFormated } from "@/utils/date";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { isBefore } from "date-fns";
 import * as Haptics from "expo-haptics";
 import { ComponentRef, useEffect, useRef } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -47,9 +45,8 @@ export function ActivityForm({
   const { updateActivity } = useUpdateActivity(Number(activityId));
   const { deleteActivity, isActivityDeleting } = useDeleteActivity();
   const { categories } = useGetCategories();
-  const { dialogProps, openDialog } = useConfirmDialog();
   const defaultCategory = getDefaultCategory(categories);
-  const { todayStr } = getTodayFormated();
+  const { dialogProps, openDialog } = useConfirmDialog();
 
   const {
     control,
@@ -57,7 +54,6 @@ export function ActivityForm({
     watch,
     reset,
     setFocus,
-    setError,
     formState: { errors, isSubmitting },
   } = useForm<CreateActivitySchema>({
     resolver: zodResolver(createActivitySchema),
@@ -76,15 +72,6 @@ export function ActivityForm({
 
   function onSubmit(data: CreateActivitySchema) {
     const payload = getActivityPayload(data, defaultCategory);
-
-    const isDueDateBefore = payload.dueDate
-      ? isBefore(payload.dueDate, todayStr)
-      : false;
-    if (isDueDateBefore) {
-      setFocus("dueDate");
-      setError("dueDate", { message: "Дата должна быть не раньше сегодня" });
-      return;
-    }
     if (mode === "create") {
       createActivity(payload);
     }

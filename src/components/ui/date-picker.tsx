@@ -1,5 +1,6 @@
 import { useAppTheme } from "@/theme/theme-provider";
 import { DatePicker } from "@quidone/react-native-wheel-picker";
+import { format } from "date-fns";
 import { View } from "react-native";
 import { AppText } from "./app-text";
 
@@ -17,11 +18,16 @@ export function DatePickerWrapper({
   onChange,
 }: DatePickerProps) {
   const { colors, spacing, radius } = useAppTheme();
+  const formatedDate = format(value, "dd.MM.yyyy");
 
   return (
     <View style={{ gap: spacing.sm }}>
       <View style={{ flexDirection: "row", gap: spacing.sm }}>
-        {label && <AppText variant="caption">{label}</AppText>}
+        {label && (
+          <AppText variant="caption">
+            {label}: {formatedDate}
+          </AppText>
+        )}
         {error && (
           <AppText variant="caption" tone="danger">
             {error}

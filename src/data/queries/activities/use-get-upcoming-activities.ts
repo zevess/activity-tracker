@@ -10,7 +10,7 @@ export function useGetUpcomingActivities(limit: number = 5) {
   } = useQuery({
     queryKey: ["get upcoming activities", limit],
     queryFn: () => activityRepository.getUpcoming(limit),
-    refetchInterval: 1000 * 60,
+    refetchInterval: 1000 * 60 * 60,
   });
   return {
     upcomingActivities,

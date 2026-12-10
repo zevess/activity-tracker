@@ -6,7 +6,6 @@ import { getConvertedDays, getFormatedDate } from "@/utils/date";
 import { getThemeColor } from "@/utils/get-theme-color";
 import { format } from "date-fns";
 import { StyleProp, View, ViewStyle } from "react-native";
-import { getFormatedPriority } from "../lib/get-formated-priority";
 import { PriorityChip } from "./priority-chip";
 
 type ActivityScreenDetailsProps = {
@@ -23,7 +22,6 @@ export function ActivityScreenDetails({
     Array.isArray(activity?.targetDays) ? activity.targetDays : null,
   );
   const formatedDate = getFormatedDate(activity?.dueDate ?? "");
-  const formatedPriority = getFormatedPriority(activity?.priority);
   const formatedCompletedAt =
     activity?.completedAt && format(activity?.completedAt, "dd.MM.yyyy");
   const formatedArchivedAt =

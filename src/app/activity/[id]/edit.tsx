@@ -9,12 +9,14 @@ import { useLocalSearchParams } from "expo-router";
 export default function EditActivityScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const activityId = Number(id);
-  const { activity, isActivityLoading } = useGetActivityById(activityId);
+  const { activity, isActivityLoading, isActivityError } =
+    useGetActivityById(activityId);
   const { initialData } = useInitialData(activity);
 
-  if (isActivityLoading) {
-    return <StatusMessage isLoading />;
-  }
+  if (isActivityLoading) return <StatusMessage isLoading />;
+
+  if (isActivityError)
+    return <StatusMessage text="Ошибка при получении активности" />;
 
   return (
     <Screen includeFooterHeight={false}>
