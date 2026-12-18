@@ -20,20 +20,21 @@ export default function ArchiveScreen() {
   if (isArchivedError) {
     return <StatusMessage text="Ошибка при получении активностей" />;
   }
-  if (!archivedActivities || archivedActivities.length === 0) {
-    return (
-      <EmptyScreenMessage
-        icon="list-outline"
-        title="Список активностей пуст"
-        body="Создайте привычку или активность, чтобы отслеживать свои дела и прогрессировать 🎯"
-      />
-    );
-  }
 
   return (
     <Screen>
       <ScreenTitle withBack title="Архив" />
-      {isArchivedLoaded && <ActivitiesList activities={archivedActivities} />}
+      {!archivedActivities ||
+        (archivedActivities.length === 0 && (
+          <EmptyScreenMessage
+            icon="list-outline"
+            title="Список активностей пуст"
+            body="Создайте привычку или активность, чтобы отслеживать свои дела и прогрессировать 🎯"
+          />
+        ))}
+      {isArchivedLoaded && (
+        <ActivitiesList activities={archivedActivities ?? []} />
+      )}
     </Screen>
   );
 }

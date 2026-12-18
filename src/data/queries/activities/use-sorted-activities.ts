@@ -1,12 +1,13 @@
 import { Activity } from "@/data/types/activities.types";
 import {
-    ShellSortByDateStrategy,
-    ShellSortByNameStrategy,
-    ShellSortByTypeStrategy,
+  ShellSortByCategoryStrategy,
+  ShellSortByDateStrategy,
+  ShellSortByNameStrategy,
+  ShellSortByTypeStrategy,
 } from "@/features/activities/lib/shell-sort-strategy";
 import {
-    SortContext,
-    SortStrategy,
+  SortContext,
+  SortStrategy,
 } from "@/features/activities/lib/sorting-strategies";
 import { useMemo, useState } from "react";
 import { useGetSettings } from "../settings/use-get-settings";
@@ -27,6 +28,7 @@ export function useSortedActivities(activities: Activity[] | undefined) {
   const strategies = [
     new ShellSortByDateStrategy(),
     new ShellSortByNameStrategy(),
+    new ShellSortByCategoryStrategy(),
   ];
 
   if (settings?.groupActivities === true) {

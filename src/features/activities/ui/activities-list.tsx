@@ -10,8 +10,8 @@ type ActivitiesListProps = {
 };
 
 export function ActivitiesList({ activities, isGrouped }: ActivitiesListProps) {
-  const oneOffs = activities
-    .filter((activity) => activity.type === "one_off")
+  const tasks = activities
+    .filter((activity) => activity.type === "task")
     .sort((a, b) => getWeight(a.priority) - getWeight(b.priority));
   const habits = activities.filter((acitivity) => acitivity.type === "habit");
 
@@ -32,11 +32,11 @@ export function ActivitiesList({ activities, isGrouped }: ActivitiesListProps) {
           <Divider />
         </>
       )}
-      {!isGrouped && oneOffs.length > 0 && (
+      {!isGrouped && tasks.length > 0 && (
         <View style={{ gap: 12 }}>
-          <SectionHeader title={"Активности"} />
-          {oneOffs.map((oneOff) => (
-            <ActivityCard key={oneOff.id} activity={oneOff} />
+          <SectionHeader title={"Задачи"} />
+          {tasks.map((task) => (
+            <ActivityCard key={task.id} activity={task} />
           ))}
         </View>
       )}

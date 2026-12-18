@@ -9,7 +9,10 @@ import { FlatList, View } from "react-native";
 
 export default function GardenScreen() {
   const { spacing, colors } = useAppTheme();
-  const { baseContentStyles, containerStyles } = useScreenStyles();
+  const { baseContentStyles, containerStyles } = useScreenStyles(
+    undefined,
+    true,
+  );
 
   const { garden, isGardenError, isGardenLoading, isGardenSuccess } =
     useGetGarden();

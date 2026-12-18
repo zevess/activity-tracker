@@ -189,7 +189,7 @@ export function ActivityForm({
           />
         )}
 
-        {activityType === "one_off" && (
+        {activityType === "task" && (
           <View style={{ gap: 16 }}>
             <Controller
               control={control}

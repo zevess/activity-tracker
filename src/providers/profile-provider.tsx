@@ -1,20 +1,23 @@
 import { StatusMessage } from "@/components/ui/status-message";
-import { useGetUserProfile } from "@/data/queries/user/use-get-user-profile";
+import { useGetSettings } from "@/data/queries/settings/use-get-settings";
 import { useRouter } from "expo-router";
 import { useEffect } from "react";
 
 export function ProfileProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
-  const { profile, isProfileLoaded, isProfileError, isProfileLoading } =
-    useGetUserProfile();
+  const { settings, isSettingsLoaded, isSettingsError, isSettingsLoading } =
+    useGetSettings();
 
   useEffect(() => {
-    if (isProfileLoading) return;
-    if (isProfileLoaded && (!profile || profile.name === "Пользователь")) {
+    if (isSettingsLoading) return;
+    if (
+      isSettingsLoaded &&
+      (!settings || !settings.name || settings.name === "")
+    ) {
       router.replace("/welcome");
     }
-  }, [profile, isProfileLoaded, isProfileLoading, router]);
-  if (isProfileLoading) {
+  }, [settings, isSettingsLoaded, isSettingsLoading, router]);
+  if (isSettingsLoading) {
     return <StatusMessage isLoading />;
   }
 

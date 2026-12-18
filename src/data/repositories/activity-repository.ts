@@ -138,7 +138,7 @@ export const activityRepository = {
     }
   },
 
-  async completeOneOff(id: number) {
+  async completeTask(id: number) {
     try {
       await db
         .update(activities)
@@ -152,7 +152,7 @@ export const activityRepository = {
     }
   },
 
-  async unmarkOneOffCompleted(id: number) {
+  async unmarkTaskCompleted(id: number) {
     try {
       await db
         .update(activities)
@@ -246,7 +246,7 @@ export const activityRepository = {
           let nextDueDate: Date;
           let isOverdue = false;
 
-          if (activity.type === "one_off") {
+          if (activity.type === "task") {
             if (activity.completedAt) return null;
             if (activity.dueDate) {
               const [y, m, d] = activity.dueDate.split("-").map(Number);
@@ -357,7 +357,7 @@ export const activityRepository = {
             }
           }
           if (
-            activity.type === "one_off" &&
+            activity.type === "task" &&
             activity.dueDate &&
             isBefore(activity.dueDate, todayStr) &&
             activity.completedAt === null

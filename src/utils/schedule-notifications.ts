@@ -16,7 +16,7 @@ export async function scheduleActivityNotification(activity: Activity) {
 
   const [hours, minutes] = activity.reminderTime.split(":").map(Number);
 
-  if (activity.type === "one_off") {
+  if (activity.type === "task") {
     if (!activity.dueDate) return;
 
     const [y, m, d] = activity.dueDate.split("-").map(Number);

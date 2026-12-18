@@ -1,6 +1,4 @@
-import { AppText } from "@/components/ui/app-text";
 import { Button } from "@/components/ui/button";
-import { Collapsible } from "@/components/ui/collapsible";
 import { EmptyScreenMessage } from "@/components/ui/empty-screen-message";
 import { useGetCompletedActivitiesToday } from "@/data/queries/activities/use-get-completed-activities-today";
 import { useGetMissedActivities } from "@/data/queries/activities/use-get-missed-activities";
@@ -9,14 +7,14 @@ import { getTodayFormated } from "@/utils/date";
 import { format } from "date-fns";
 import { Link } from "expo-router";
 import { View } from "react-native";
-import { ActivityCard } from "./activity-card";
-import { MissedActivities } from "./missed-activities";
+import { ActivitiesCollapsible } from "./activities-collapsible";
 
 export function ActivitiesSections() {
   const { todayStr } = getTodayFormated();
-  const { upcomingActivities } = useGetUpcomingActivities();
-  const { missedActivities } = useGetMissedActivities();
-  const { completedToday } = useGetCompletedActivitiesToday();
+  const { upcomingActivities, isUpcomingLoaded } = useGetUpcomingActivities();
+  const { missedActivities, isMissedLoaded } = useGetMissedActivities();
+  const { completedToday, isCompletedTodayLoaded } =
+    useGetCompletedActivitiesToday();
 
   const todayActivities = upcomingActivities?.filter(
     (activity) => format(activity.nextDueDate, "yyyy-MM-dd") === todayStr,
@@ -25,86 +23,52 @@ export function ActivitiesSections() {
     (activity) => format(activity.nextDueDate, "yyyy-MM-dd") !== todayStr,
   );
 
-  if (
+  const isLoaded = isUpcomingLoaded && isMissedLoaded && isCompletedTodayLoaded;
+  const isEmpty =
     (!todayActivities || todayActivities.length === 0) &&
     (!pendingActivities || pendingActivities.length === 0) &&
     (!completedToday || completedToday.length === 0) &&
-    (!missedActivities || missedActivities.length === 0)
-  ) {
-    return (
-      <EmptyScreenMessage
-        icon="list-outline"
-        title="Список активностей пуст"
-        body="Создайте привычку или активность, чтобы отслеживать свои дела и прогрессировать 🎯"
-      >
-        <Link href={"/activity/new"} asChild>
-          <Button icon="add" label="Создать" />
-        </Link>
-      </EmptyScreenMessage>
-    );
-  }
+    (!missedActivities || missedActivities.length === 0);
 
   return (
-    <View style={{ gap: 16 }}>
-      <Collapsible title="Сегодняшние активности" defaultOpen>
-        {todayActivities && todayActivities.length > 0 ? (
-          todayActivities.map((activity) => (
-            <ActivityCard key={activity.id} activity={activity} />
-          ))
-        ) : (
-          <AppText
-            variant="subtitle"
-            tone="muted"
-            style={{ textAlign: "center" }}
-          >
-            Нет активностей на сегодня
-          </AppText>
-        )}
-      </Collapsible>
-      <Collapsible title={`Пропущенные: ${missedActivities?.length}`}>
-        {missedActivities && missedActivities.length > 0 ? (
-          <MissedActivities missedActivities={missedActivities} />
-        ) : (
-          <AppText
-            variant="subtitle"
-            tone="muted"
-            style={{ textAlign: "center" }}
-          >
-            Ничего не пропущено
-          </AppText>
-        )}
-      </Collapsible>
-
-      <Collapsible title="Выполнено сегодня" defaultOpen={false}>
-        {completedToday && completedToday.length > 0 ? (
-          completedToday.map((activity) => (
-            <ActivityCard key={activity.id} activity={activity} />
-          ))
-        ) : (
-          <AppText
-            variant="subtitle"
-            tone="muted"
-            style={{ textAlign: "center" }}
-          >
-            Сегодня ничего не выполнено
-          </AppText>
-        )}
-      </Collapsible>
-      <Collapsible title="Ближайшие активности" defaultOpen={false}>
-        {pendingActivities && pendingActivities.length > 0 ? (
-          pendingActivities.map((activity) => (
-            <ActivityCard key={activity.id} activity={activity} />
-          ))
-        ) : (
-          <AppText
-            variant="subtitle"
-            tone="muted"
-            style={{ textAlign: "center" }}
-          >
-            Нет ближайших активностей
-          </AppText>
-        )}
-      </Collapsible>
+    <View style={{ gap: 16, flex: 1 }}>
+      {isLoaded && isEmpty && (
+        <EmptyScreenMessage
+          icon="list-outline"
+          title="Список активностей пуст"
+          body="Создайте привычку или активность, чтобы отслеживать свои дела и прогрессировать 🎯"
+        >
+          <Link href={"/activity/new"} asChild>
+            <Button icon="add" label="Создать" />
+          </Link>
+        </EmptyScreenMessage>
+      )}
+      {!isEmpty && (
+        <View style={{ gap: 16 }}>
+          <ActivitiesCollapsible
+            title="Сегодняшние активности"
+            defaultOpen
+            activities={todayActivities ?? []}
+            emptyTitle="Нет активностей на сегодня"
+          />
+          <ActivitiesCollapsible
+            title={`Пропущенные: ${missedActivities?.length}`}
+            activities={missedActivities ?? []}
+            emptyTitle="Нет пропущенных активностей"
+            isMissed
+          />
+          <ActivitiesCollapsible
+            title="Выполнено сегодня"
+            activities={completedToday ?? []}
+            emptyTitle="Нет выполненных активностей"
+          />
+          <ActivitiesCollapsible
+            title="Ближайшие активности"
+            activities={upcomingActivities ?? []}
+            emptyTitle="Нет ближайших активностей"
+          />
+        </View>
+      )}
     </View>
   );
 }

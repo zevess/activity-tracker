@@ -1,6 +1,6 @@
 import { CategoryOption } from "./categories.types";
 
-export const ACTIVITY_TYPES = ["habit", "one_off"] as const;
+export const ACTIVITY_TYPES = ["habit", "task"] as const;
 export type ActivityType = (typeof ACTIVITY_TYPES)[number];
 
 export const SCHEDULE_TYPES = ["daily", "custom"] as const;
@@ -23,8 +23,8 @@ export const activityTypeOptions = [
     label: "Привычка",
   },
   {
-    value: "one_off",
-    label: "Активность",
+    value: "task",
+    label: "Задача",
   },
 ] satisfies SelectOption<ActivityType>[];
 

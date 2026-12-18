@@ -7,7 +7,10 @@ export const settingsRepository = {
   async getSettings() {
     const result = await db.select().from(settings).limit(1);
     if (result.length === 0) {
-      const [newSettings] = await db.insert(settings).values({}).returning();
+      const [newSettings] = await db
+        .insert(settings)
+        .values({ name: "", groupActivities: false })
+        .returning();
       return newSettings;
     }
     return result[0];

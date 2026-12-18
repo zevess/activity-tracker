@@ -1,20 +1,20 @@
 import { AppText } from "@/components/ui/app-text";
 import { Screen } from "@/components/ui/screen";
-import { useGetUserProfile } from "@/data/queries/user/use-get-user-profile";
-import { UserSettingsForm } from "@/features/user/ui/user-settings-form";
+import { useGetSettings } from "@/data/queries/settings/use-get-settings";
+import { UserSettingsForm } from "@/features/settings/ui/user-settings-form";
 import { useRouter } from "expo-router";
 import { useEffect } from "react";
 
 export default function WelcomeScreen() {
   const router = useRouter();
-  const { profile, isProfileError, isProfileLoaded, isProfileLoading } =
-    useGetUserProfile();
+  const { settings, isSettingsError, isSettingsLoaded, isSettingsLoading } =
+    useGetSettings();
 
   useEffect(() => {
-    if (isProfileLoaded && profile && profile?.name !== "Пользователь") {
+    if (isSettingsLoaded && settings && settings?.name !== "") {
       router.replace("/");
     }
-  }, [profile, isProfileLoaded]);
+  }, [settings, isSettingsLoaded]);
 
   return (
     <Screen>
@@ -25,7 +25,7 @@ export default function WelcomeScreen() {
         Приветствую!
       </AppText>
       <UserSettingsForm
-        userName={profile?.name}
+        userName={settings?.name}
         onSuccess={() => router.replace("/")}
         style={{ flex: 1 }}
       />

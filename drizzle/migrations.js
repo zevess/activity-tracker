@@ -13,6 +13,8 @@ import m0008 from './0008_flowery_violations.sql';
 import m0009 from './0009_spicy_drax.sql';
 import m0010 from './0010_bored_nico_minoru.sql';
 import m0011 from './0011_reflective_jazinda.sql';
+import m0012 from './0012_panoramic_masque.sql';
+import m0013 from './0013_chemical_magma.sql';
 
   export default {
     journal,
@@ -28,7 +30,9 @@ m0007,
 m0008,
 m0009,
 m0010,
-m0011
+m0011,
+m0012,
+m0013
     }
   }
   

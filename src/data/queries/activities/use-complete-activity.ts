@@ -26,13 +26,13 @@ export function useCompleteActivity() {
       activityId: number;
       date?: Date;
     }) => {
-      if (type === "one_off") {
-        await activityRepository.completeOneOff(activityId);
+      if (type === "task") {
+        await activityRepository.completeTask(activityId);
       }
       return await activityLogsRepository.complete(activityId, date);
     },
     onSuccess: async (_, { activityId, date, type }) => {
-      if (type === "one_off") {
+      if (type === "task") {
         await cancelActivityNotifications(activityId);
       }
       const dateStr = format(date ?? new Date(), "yyyy-MM-dd");

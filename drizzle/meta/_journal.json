@@ -85,6 +85,20 @@
       "when": 1796843871703,
       "tag": "0011_reflective_jazinda",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1797608848931,
+      "tag": "0012_panoramic_masque",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1797614692406,
+      "tag": "0013_chemical_magma",
+      "breakpoints": true
     }
   ]
 }

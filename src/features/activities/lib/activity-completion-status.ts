@@ -22,7 +22,7 @@ export function activityCompletionStatus({
 
   const shouldShowCompleteButton =
     (activity?.type === "habit" && isScheduledToday && !isCompleted) ||
-    (activity?.type === "one_off" && !isCompleted);
+    (activity?.type === "task" && !isCompleted);
   const shouldShowCompletedMessage = isCompleted && !isArchived;
   const shouldShowNotScheduledMessage =
     activity?.type === "habit" && !isScheduledToday && !isArchived;

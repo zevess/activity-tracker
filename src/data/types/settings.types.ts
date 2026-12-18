@@ -3,6 +3,7 @@ import { DropdownOption } from "@/components/ui/dropdown";
 export type Settings = {
   id: number;
   groupActivities: boolean;
+  name: string;
 };
 
 export type UpdateSettingsInput = Partial<

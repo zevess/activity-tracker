@@ -39,15 +39,6 @@ export default function ActivitiesScreen() {
   if (isActivitiesError) {
     return <StatusMessage text="Ошибка при получении активностей" />;
   }
-  if (!activities || activities.length === 0) {
-    return (
-      <EmptyScreenMessage
-        icon="list-outline"
-        title="Список активностей пуст"
-        body="Создайте привычку или активность, чтобы отслеживать свои дела и прогрессировать 🎯"
-      />
-    );
-  }
 
   return (
     <Screen>
@@ -63,6 +54,14 @@ export default function ActivitiesScreen() {
           </Link>
         </View>
       </ScreenTitle>
+      {!activities ||
+        (activities.length === 0 && (
+          <EmptyScreenMessage
+            icon="list-outline"
+            title="Список активностей пуст"
+            body="Создайте привычку или активность, чтобы отслеживать свои дела и прогрессировать 🎯"
+          />
+        ))}
       <AppBottomSheetModal sheetRef={bottomSheetModalRef}>
         <SortSelector
           strategies={strategies}

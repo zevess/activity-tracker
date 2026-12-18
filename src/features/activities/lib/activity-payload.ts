@@ -24,7 +24,7 @@ export function getActivityPayload(
       dueDate: null,
       priority: null,
     }),
-    ...(data.type === "one_off" && {
+    ...(data.type === "task" && {
       dueDate: data.dueDate,
       priority: data.priority,
       targetDays: null,

@@ -6,7 +6,7 @@ export function useGetUpcomingActivities(limit: number = 5) {
     data: upcomingActivities,
     isLoading: isUpcomingLoading,
     isError: isUpcomingError,
-    isSuccess: isUpcomingSuccess,
+    isSuccess: isUpcomingLoaded,
   } = useQuery({
     queryKey: ["get upcoming activities", limit],
     queryFn: () => activityRepository.getUpcoming(limit),
@@ -16,6 +16,6 @@ export function useGetUpcomingActivities(limit: number = 5) {
     upcomingActivities,
     isUpcomingError,
     isUpcomingLoading,
-    isUpcomingSuccess,
+    isUpcomingLoaded,
   };
 }

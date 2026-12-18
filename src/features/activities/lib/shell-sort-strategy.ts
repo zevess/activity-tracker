@@ -51,6 +51,32 @@ export class ShellSortByNameStrategy implements SortStrategy {
   }
 }
 
+export class ShellSortByCategoryStrategy implements SortStrategy {
+  name = "По категории";
+
+  sort(activities: Activity[]): Activity[] {
+    const arr = [...activities];
+    const n = arr.length;
+
+    for (let gap = Math.floor(n / 2); gap > 0; gap = Math.floor(gap / 2)) {
+      for (let i = gap; i < n; i++) {
+        const temp = arr[i];
+        let j = i;
+
+        const prevId = arr[j - gap].categoryId ?? -1;
+        const tempId = temp.categoryId ?? -1;
+
+        while (j >= gap && prevId > tempId) {
+          arr[j] = arr[j - gap];
+          j -= gap;
+        }
+        arr[j] = temp;
+      }
+    }
+    return arr;
+  }
+}
+
 export class ShellSortByTypeStrategy implements SortStrategy {
   name = "По типу (привычки -> активности)";
 

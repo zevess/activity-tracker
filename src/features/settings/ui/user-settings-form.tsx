@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useUpdateUserProfile } from "@/data/queries/user/use-update-user-profile";
+import { useUpdateSettings } from "@/data/queries/settings/use-update-settings";
 import { useState } from "react";
 import { StyleProp, View, ViewStyle } from "react-native";
 
@@ -16,13 +16,18 @@ export function UserSettingsForm({
   style,
 }: UserSettingsFormProps) {
   const [name, setName] = useState<string>(userName || "");
-  const { updateProfile } = useUpdateUserProfile();
+  const { updateSettings } = useUpdateSettings();
 
   function handlePress() {
     if (name) {
-      updateProfile(name, {
-        onSuccess,
-      });
+      updateSettings(
+        {
+          name,
+        },
+        {
+          onSuccess,
+        },
+      );
     }
   }
   return (
