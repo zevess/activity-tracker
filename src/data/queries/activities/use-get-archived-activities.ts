@@ -1,4 +1,4 @@
-import { activityRepository } from "@/data/repositories/activity-repository";
+import { activityService } from "@/data/service/activity-service";
 import { useQuery } from "@tanstack/react-query";
 
 export function useGetArchivedActivities() {
@@ -9,7 +9,7 @@ export function useGetArchivedActivities() {
     isError: isArchivedError,
   } = useQuery({
     queryKey: ["get archived activities"],
-    queryFn: () => activityRepository.getArchived(),
+    queryFn: () => activityService.getArchived(),
   });
   return {
     archivedActivities,

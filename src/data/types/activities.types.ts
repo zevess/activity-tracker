@@ -120,6 +120,8 @@ export type CreateActivityInput = {
   priority?: Priority | null;
 };
 
+export type UpdateActivityInput = Partial<CreateActivityInput>
+
 export type GardenActivity = {
   id: number;
   title: string;

@@ -64,7 +64,7 @@ export function ActivitiesSections() {
           />
           <ActivitiesCollapsible
             title="Ближайшие активности"
-            activities={upcomingActivities ?? []}
+            activities={pendingActivities ?? []}
             emptyTitle="Нет ближайших активностей"
           />
         </View>

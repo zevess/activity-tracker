@@ -1,12 +1,12 @@
 import { colors as colorsTokens } from "@/theme/colors";
 import { spacing as spacingTokens } from "@/theme/spacing";
-import { ActivityIndicator, Pressable, PressableProps } from "react-native";
-import { IconName } from "./icon";
 import { useAppTheme } from "@/theme/theme-provider";
 import Ionicons from "@expo/vector-icons/Ionicons";
+import { ActivityIndicator, Pressable, PressableProps } from "react-native";
 import { AppText } from "./app-text";
+import { IconName } from "./icon";
 
-type ButtonProps = PressableProps & {
+interface ButtonProps extends PressableProps {
   label: string;
   variant?: ButtonVariant;
   size?: ButtonSize;
@@ -14,39 +14,60 @@ type ButtonProps = PressableProps & {
   iconPosition?: "left" | "right";
   loading?: boolean;
   fullWidth?: boolean;
-};
+}
 
-export function Button({label, variant ='primary', size = 'md', icon, iconPosition = 'left', loading= false, fullWidth= true, disabled, style, ...props }:ButtonProps){
-    const {colors, motion, radius, spacing} = useAppTheme()
-    const current = getButtonVariantStyles(colors)[variant];
-    const dimensions = getButtonSizeStyles(spacing)[size];
-    const isDisabled = disabled || loading;
-    const buttonIcon = loading ? null : icon;
+export function Button({
+  label,
+  variant = "primary",
+  size = "md",
+  icon,
+  iconPosition = "left",
+  loading = false,
+  fullWidth = true,
+  disabled,
+  style,
+  ...props
+}: ButtonProps) {
+  const { colors, motion, radius, spacing } = useAppTheme();
+  const current = getButtonVariantStyles(colors)[variant];
+  const dimensions = getButtonSizeStyles(spacing)[size];
+  const isDisabled = disabled || loading;
+  const buttonIcon = loading ? null : icon;
 
-    return (
-        <Pressable disabled={isDisabled} style={({pressed})=>[{
-            minHeight: dimensions.minHeight,
-            alignSelf: fullWidth ? 'stretch' : 'flex-start',
-            flexDirection: 'row',
-            gap: spacing.sm,
-            alignItems: 'center',
-            justifyContent: 'center',
-            borderWidth: 1,
-            borderColor: current.borderColor,
-            borderRadius: radius.pill,
-            paddingHorizontal: dimensions.paddingHorizontal,
-            backgroundColor: current.backgroundColor,
-            opacity: isDisabled ? 0.56 : pressed ? motion.opacity.pressed : 1
-        }, style as object,]}{...props}>
-            {loading ? <ActivityIndicator color={current.foreground}/> : null}
-            {buttonIcon && iconPosition==='left' ? <Ionicons name={buttonIcon} color={current.foreground} size={18}/> : null}
-            <AppText style={{color: current.foreground, fontWeight: '900'}}>
-                {label}
-            </AppText>
-            {buttonIcon && iconPosition==='right' ? <Ionicons name={buttonIcon} color={current.foreground} size={18}/> : null}
-
-        </Pressable>
-    )
+  return (
+    <Pressable
+      disabled={isDisabled}
+      style={({ pressed }) => [
+        {
+          minHeight: dimensions.minHeight,
+          alignSelf: fullWidth ? "stretch" : "flex-start",
+          flexDirection: "row",
+          gap: spacing.sm,
+          alignItems: "center",
+          justifyContent: "center",
+          borderWidth: 1,
+          borderColor: current.borderColor,
+          borderRadius: radius.pill,
+          paddingHorizontal: dimensions.paddingHorizontal,
+          backgroundColor: current.backgroundColor,
+          opacity: isDisabled ? 0.56 : pressed ? motion.opacity.pressed : 1,
+        },
+        style as object,
+      ]}
+      {...props}
+    >
+      {loading ? <ActivityIndicator color={current.foreground} /> : null}
+      {buttonIcon && iconPosition === "left" ? (
+        <Ionicons name={buttonIcon} color={current.foreground} size={18} />
+      ) : null}
+      <AppText style={{ color: current.foreground, fontWeight: "900" }}>
+        {label}
+      </AppText>
+      {buttonIcon && iconPosition === "right" ? (
+        <Ionicons name={buttonIcon} color={current.foreground} size={18} />
+      ) : null}
+    </Pressable>
+  );
 }
 
 type ThemeColors = (typeof colorsTokens)[keyof typeof colorsTokens];

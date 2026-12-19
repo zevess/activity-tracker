@@ -3,11 +3,11 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, PressableProps } from "react-native";
 import { IconName } from "./icon";
 
-type IconButtonProps = PressableProps & {
+interface IconButtonProps extends PressableProps {
   name: IconName;
   variant?: "primary" | "secondary" | "outline" | "ghost" | "danger";
   size?: "sm" | "md" | "lg";
-};
+}
 
 export function IconButton({
   name,

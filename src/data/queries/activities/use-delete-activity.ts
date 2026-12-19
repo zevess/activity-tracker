@@ -1,4 +1,5 @@
-import { activityRepository } from "@/data/repositories/activity-repository";
+// import { activityRepository } from "@/data/repositories/activity-repository";
+import { activityService } from "@/data/service/activity-service";
 import { appToast } from "@/lib/toast/app-toast";
 import { cancelActivityNotifications } from "@/utils/schedule-notifications";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -14,7 +15,7 @@ export function useDeleteActivity() {
     isError: isActivityDeletingError,
   } = useMutation({
     mutationKey: ["delete activity"],
-    mutationFn: (id: number) => activityRepository.delete(id),
+    mutationFn: (id: number) => activityService.delete(id),
     onSuccess: async (_, id) => {
       await cancelActivityNotifications(id);
       queryClient.invalidateQueries({ queryKey: ["get activities"] });

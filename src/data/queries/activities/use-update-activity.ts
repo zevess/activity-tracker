@@ -1,4 +1,4 @@
-import { activityRepository } from "@/data/repositories/activity-repository";
+import { activityService } from "@/data/service/activity-service";
 import { CreateActivityInput } from "@/data/types/activities.types";
 import { appToast } from "@/lib/toast/app-toast";
 import { scheduleActivityNotification } from "@/utils/schedule-notifications";
@@ -13,7 +13,7 @@ export function useUpdateActivity(id: number) {
     useMutation({
       mutationKey: ["update activity"],
       mutationFn: (data: CreateActivityInput) =>
-        activityRepository.update(id, data),
+        activityService.update(id, data),
       onSuccess: async (updatedActivity) => {
         updatedActivity &&
           (await scheduleActivityNotification(updatedActivity));

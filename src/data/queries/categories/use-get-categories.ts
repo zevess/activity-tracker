@@ -1,4 +1,4 @@
-import { categoryRepository } from "@/data/repositories/category-repository";
+import { categoryService } from "@/data/service/category-service";
 import { useQuery } from "@tanstack/react-query";
 
 export function useGetCategories() {
@@ -9,7 +9,7 @@ export function useGetCategories() {
     isError: isCategoriesError,
   } = useQuery({
     queryKey: ["get all categories"],
-    queryFn: () => categoryRepository.getAllCategories(),
+    queryFn: () => categoryService.getCategories(),
   });
   return {
     categories,

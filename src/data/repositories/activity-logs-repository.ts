@@ -1,87 +1,124 @@
+import { getTodayFormated } from "@/utils/date";
 import { format } from "date-fns";
-import { and, eq } from "drizzle-orm";
-import { db } from "../db";
+import { and, eq, gte, lt } from "drizzle-orm";
+import { Database } from "../db";
 import { activityLogs } from "../db/schema";
 
-export const activityLogsRepository = {
-  async getStatus(activiyId: number, date: Date) {
-    try {
-      const dateStr = format(date, "yyyy-MM-dd");
-      const result = await db
-        .select({ status: activityLogs.status })
-        .from(activityLogs)
-        .where(
-          and(
-            eq(activityLogs.activityId, activiyId),
-            eq(activityLogs.date, dateStr),
-          ),
-        )
-        .limit(1);
-      return result[0]?.status ?? null;
-    } catch (error) {
-      console.error(error);
-    }
-  },
+export class ActivityLogsRepository {
+  constructor(private db: Database) {}
 
-  async getByActivity(activityId: number) {
-    try {
-      const result = await db
-        .select()
-        .from(activityLogs)
-        .where(eq(activityLogs.activityId, activityId))
-        .orderBy(activityLogs.date);
-      return result;
-    } catch (error) {
-      console.error(error);
-    }
-  },
+  public async getStatus(activityId: number, date: Date) {
+    const dateStr = format(date, "yyyy-MM-dd");
+    const result = await this.db
+      .select({ status: activityLogs.status })
+      .from(activityLogs)
+      .where(
+        and(
+          eq(activityLogs.activityId, activityId),
+          eq(activityLogs.date, dateStr),
+        ),
+      )
+      .limit(1);
+    return result[0]?.status ?? null;
+  }
 
-  async complete(activityId: number, date: Date = new Date()) {
-    try {
-      const dateStr = format(date, "yyyy-MM-dd");
-      const existingLog = await this.getStatus(activityId, date);
-      if (existingLog === "done") return null;
+  public async getByActivity(activityId: number) {
+    const result = await this.db
+      .select()
+      .from(activityLogs)
+      .where(eq(activityLogs.activityId, activityId))
+      .orderBy(activityLogs.date);
+    return result;
+  }
+  public async getDatesLogsByActivity(activityId: number) {
+    const logs = await this.db
+      .select({
+        date: activityLogs.date,
+      })
+      .from(activityLogs)
+      .where(
+        and(
+          eq(activityLogs.activityId, activityId),
+          eq(activityLogs.status, "done"),
+        ),
+      );
+    return logs;
+  }
 
-      if (existingLog) {
-        const result = await db
-          .update(activityLogs)
-          .set({
-            status: "done",
-            createdAt: new Date(),
-          })
-          .where(
-            and(
-              eq(activityLogs.id, activityId),
-              eq(activityLogs.date, dateStr),
-            ),
-          )
-          .returning();
-        return result[0];
-      }
-      const result = await db
-        .insert(activityLogs)
-        .values({
-          activityId,
-          date: dateStr,
+  public async getTodayLogs() {
+    const { todayStr, now } = getTodayFormated();
+    const result = await this.db
+      .select({ activityId: activityLogs.activityId })
+      .from(activityLogs)
+      .where(
+        and(eq(activityLogs.date, todayStr), eq(activityLogs.status, "done")),
+      );
+    return result;
+  }
+
+  public async getRecentLogs(before: Date, now: Date) {
+    const recentLogs = await this.db
+      .select({
+        activityId: activityLogs.activityId,
+        date: activityLogs.date,
+      })
+      .from(activityLogs)
+      .where(
+        and(
+          eq(activityLogs.status, "done"),
+          gte(activityLogs.date, format(before, "yyyy-MM-dd")),
+          lt(activityLogs.date, format(now, "yyyy-MM-dd")),
+        ),
+      );
+    return recentLogs;
+  }
+
+  public async getCompletedActivitiesLogs() {
+    const allLogs = await this.db
+      .select({
+        date: activityLogs.date,
+        activityId: activityLogs.activityId,
+      })
+      .from(activityLogs)
+      .where(eq(activityLogs.status, "done"));
+    return allLogs;
+  }
+
+  public async complete(activityId: number, date: Date = new Date()) {
+    const dateStr = format(date, "yyyy-MM-dd");
+    const existingLog = await this.getStatus(activityId, date);
+    if (existingLog === "done") return null;
+
+    if (existingLog) {
+      const result = await this.db
+        .update(activityLogs)
+        .set({
           status: "done",
+          createdAt: new Date(),
         })
-        .returning();
-      return result[0];
-    } catch (error) {
-      console.error(error);
-    }
-  },
-
-  async undo(activityId: number, date: Date = new Date()) {
-    try {
-      const dateStr = format(date, "yyyy-MM-dd");
-      await db
-        .delete(activityLogs)
         .where(
           and(eq(activityLogs.id, activityId), eq(activityLogs.date, dateStr)),
-        );
-    } catch (error) {
-      console.error(error);
+        )
+        .returning();
+      return result[0];
     }
-  },
-};
+    const result = await this.db
+      .insert(activityLogs)
+      .values({
+        activityId,
+        date: dateStr,
+        status: "done",
+      })
+      .returning();
+    return result[0];
+  }
+
+  public async undo(activityId: number, date: Date = new Date()) {
+    const dateStr = format(date, "yyyy-MM-dd");
+    await this.db
+      .delete(activityLogs)
+      .where(
+        and(eq(activityLogs.id, activityId), eq(activityLogs.date, dateStr)),
+      );
+  }
+}

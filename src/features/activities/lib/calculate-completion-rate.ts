@@ -1,7 +1,7 @@
 import { addDays, format, getISODay, isAfter, startOfDay } from "date-fns";
 
 type CalculateCompletionRateParams = {
-  targetDays: number[];
+  targetDays: number[] | undefined | null;
   completedDates: string[];
   startDate: Date;
   endDate: Date;
@@ -15,7 +15,8 @@ export function calculateCompletionRate({
   endDate,
   createdAt,
 }: CalculateCompletionRateParams) {
-  const days = targetDays.length > 0 ? targetDays : [1, 2, 3, 4, 5, 6, 7];
+  const days =
+    targetDays && targetDays.length > 0 ? targetDays : [1, 2, 3, 4, 5, 6, 7];
   const completedSet = new Set(completedDates);
 
   let scheduledCount = 0;

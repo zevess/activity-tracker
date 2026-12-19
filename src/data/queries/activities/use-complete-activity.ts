@@ -1,5 +1,7 @@
-import { activityLogsRepository } from "@/data/repositories/activity-logs-repository";
-import { activityRepository } from "@/data/repositories/activity-repository";
+// import { activityLogsRepository } from "@/data/repositories/activity-logs-repository";
+// import { activityRepository } from "@/data/repositories/activity-repository";
+import { activityLogsService } from "@/data/service/activity-logs-service";
+import { activityService } from "@/data/service/activity-service";
 import { ActivityType } from "@/data/types/activities.types";
 import { appToast } from "@/lib/toast/app-toast";
 import { cancelActivityNotifications } from "@/utils/schedule-notifications";
@@ -27,9 +29,9 @@ export function useCompleteActivity() {
       date?: Date;
     }) => {
       if (type === "task") {
-        await activityRepository.completeTask(activityId);
+        activityService.completeTask(activityId);
       }
-      return await activityLogsRepository.complete(activityId, date);
+      activityLogsService.complete(activityId, date);
     },
     onSuccess: async (_, { activityId, date, type }) => {
       if (type === "task") {

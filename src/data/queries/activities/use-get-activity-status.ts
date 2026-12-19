@@ -1,4 +1,4 @@
-import { activityLogsRepository } from "@/data/repositories/activity-logs-repository";
+import { activityLogsService } from "@/data/service/activity-logs-service";
 import { useQuery } from "@tanstack/react-query";
 import { format } from "date-fns";
 
@@ -14,7 +14,7 @@ export function useGetActivityStatus(
     isError: isStatusError,
   } = useQuery({
     queryKey: ["get activity status", activityId, dateStr],
-    queryFn: () => activityLogsRepository.getStatus(activityId, date),
+    queryFn: () => activityLogsService.getStatus(activityId, date),
   });
   return {
     activityStatus,

@@ -1,4 +1,4 @@
-import { activityRepository } from "@/data/repositories/activity-repository";
+import { activityService } from "@/data/service/activity-service";
 import { useQuery } from "@tanstack/react-query";
 
 export function useGetGarden() {
@@ -9,7 +9,7 @@ export function useGetGarden() {
     isSuccess: isGardenSuccess,
   } = useQuery({
     queryKey: ["get garden"],
-    queryFn: () => activityRepository.getGarden(),
+    queryFn: () => activityService.getGarden(),
   });
   return {
     garden,

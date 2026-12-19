@@ -1,4 +1,4 @@
-import { activityRepository } from "@/data/repositories/activity-repository";
+import { activityService } from "@/data/service/activity-service";
 import { useQuery } from "@tanstack/react-query";
 
 export function useGetGlobalStatistics() {
@@ -9,7 +9,7 @@ export function useGetGlobalStatistics() {
     isError: isGlobalStatsError,
   } = useQuery({
     queryKey: ["get global statistics"],
-    queryFn: () => activityRepository.getGlobalStatistics(),
+    queryFn: () => activityService.getGlobalStatistics(),
     staleTime: 1000 * 60 * 60,
   });
   return {

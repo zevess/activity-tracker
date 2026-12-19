@@ -2,19 +2,21 @@ import { StyleProp, View, ViewStyle } from "react-native";
 import { AppText } from "./app-text";
 import { BackButton } from "./back-button";
 
+type ScreenTitleProps = {
+  title: string;
+  withBack?: boolean;
+  variant?: "hero" | "title";
+  style?: StyleProp<ViewStyle>;
+  children?: React.ReactNode;
+};
+
 export function ScreenTitle({
   title,
   withBack = false,
   variant = "hero",
   style,
   children,
-}: {
-  title: string;
-  withBack?: boolean;
-  variant?: "hero" | "title";
-  style?: StyleProp<ViewStyle>;
-  children?: React.ReactNode;
-}) {
+}: ScreenTitleProps) {
   return (
     <View
       style={[

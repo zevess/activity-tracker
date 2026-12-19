@@ -1,4 +1,4 @@
-import { activityRepository } from "@/data/repositories/activity-repository";
+import { activityService } from "@/data/service/activity-service";
 import { useQuery } from "@tanstack/react-query";
 
 export function useGetCompletedActivitiesToday() {
@@ -9,7 +9,7 @@ export function useGetCompletedActivitiesToday() {
     isError: isCompletedTodayError,
   } = useQuery({
     queryKey: ["get completed today activities"],
-    queryFn: () => activityRepository.getCompletedToday(),
+    queryFn: () => activityService.getCompletedToday(),
   });
   return {
     completedToday,

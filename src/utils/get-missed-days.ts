@@ -1,7 +1,7 @@
 import { getISODay, isAfter, startOfDay, subDays } from "date-fns";
 
 type GetMissedDaysParams = {
-  targetDays: number[];
+  targetDays: number[] | null;
   createdAt: Date;
   completedDates: string[];
   now?: Date;
@@ -13,7 +13,8 @@ export function getMissedDays({
   completedDates,
   now = new Date(),
 }: GetMissedDaysParams) {
-  const days = targetDays.length > 0 ? targetDays : [1, 2, 3, 4, 5, 6, 7];
+  const days =
+    targetDays && targetDays.length > 0 ? targetDays : [1, 2, 3, 4, 5, 6, 7];
   const completedSet = new Set(completedDates);
 
   let missedCount = 0;

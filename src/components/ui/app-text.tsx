@@ -1,10 +1,10 @@
 import { useAppTheme } from "@/theme/theme-provider";
 import { Text, TextProps } from "react-native";
 
-type AppTextProps = TextProps & {
+interface AppTextProps extends TextProps {
   variant?: "hero" | "title" | "subtitle" | "body" | "caption" | "eyebrow";
   tone?: "default" | "muted" | "primary" | "danger";
-};
+}
 
 export function AppText({
   variant = "body",

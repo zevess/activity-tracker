@@ -1,4 +1,4 @@
-import { activityRepository } from "@/data/repositories/activity-repository";
+import { activityService } from "@/data/service/activity-service";
 import { useQuery } from "@tanstack/react-query";
 
 export function useGetActivityById(id: number) {
@@ -9,7 +9,7 @@ export function useGetActivityById(id: number) {
     isError: isActivityError,
   } = useQuery({
     queryKey: ["get activity by id", id],
-    queryFn: () => activityRepository.getById(id),
+    queryFn: () => activityService.getById(id),
     refetchOnMount: true,
   });
   return {

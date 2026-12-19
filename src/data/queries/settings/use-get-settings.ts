@@ -1,4 +1,4 @@
-import { settingsRepository } from "@/data/repositories/settings-repository";
+import { settingsService } from "@/data/service/settings-service";
 import { useQuery } from "@tanstack/react-query";
 
 export function useGetSettings() {
@@ -9,7 +9,7 @@ export function useGetSettings() {
     isError: isSettingsError,
   } = useQuery({
     queryKey: ["get all settings"],
-    queryFn: () => settingsRepository.getSettings(),
+    queryFn: () => settingsService.getSettings(),
     staleTime: 1000 * 60 * 60,
   });
   return {

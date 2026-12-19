@@ -1,4 +1,4 @@
-import { activityRepository } from "@/data/repositories/activity-repository";
+import { activityService } from "@/data/service/activity-service";
 import { useQuery } from "@tanstack/react-query";
 
 export function useGetMissedActivities(limit: number = 10) {
@@ -9,7 +9,7 @@ export function useGetMissedActivities(limit: number = 10) {
     isSuccess: isMissedLoaded,
   } = useQuery({
     queryKey: ["get missed activities"],
-    queryFn: () => activityRepository.getMissed(limit),
+    queryFn: () => activityService.getMissed(limit),
     refetchInterval: 1000 * 60 * 60,
   });
 

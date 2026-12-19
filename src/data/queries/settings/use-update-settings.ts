@@ -1,4 +1,4 @@
-import { settingsRepository } from "@/data/repositories/settings-repository";
+import { settingsService } from "@/data/service/settings-service";
 import { UpdateSettingsInput } from "@/data/types/settings.types";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
@@ -13,7 +13,7 @@ export function useUpdateSettings() {
   } = useMutation({
     mutationKey: ["update settings"],
     mutationFn: (data: UpdateSettingsInput) =>
-      settingsRepository.updateSettings(data),
+      settingsService.updateSettings(data),
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: ["get all settings"],

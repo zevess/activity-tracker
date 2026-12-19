@@ -1,4 +1,4 @@
-import { activityRepository } from "@/data/repositories/activity-repository";
+import { activityService } from "@/data/service/activity-service";
 import { useQuery } from "@tanstack/react-query";
 
 export function useGetUpcomingActivities(limit: number = 5) {
@@ -9,8 +9,7 @@ export function useGetUpcomingActivities(limit: number = 5) {
     isSuccess: isUpcomingLoaded,
   } = useQuery({
     queryKey: ["get upcoming activities", limit],
-    queryFn: () => activityRepository.getUpcoming(limit),
-    refetchInterval: 1000 * 60 * 60,
+    queryFn: () => activityService.getUpcoming(limit),
   });
   return {
     upcomingActivities,

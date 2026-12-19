@@ -1,4 +1,5 @@
-import { activityRepository } from "@/data/repositories/activity-repository";
+// import { activityRepository } from "@/data/repositories/activity-repository";
+import { activityService } from "@/data/service/activity-service";
 import { CreateActivityInput } from "@/data/types/activities.types";
 import { appToast } from "@/lib/toast/app-toast";
 import { scheduleActivityNotification } from "@/utils/schedule-notifications";
@@ -11,7 +12,7 @@ export function useCreateActivity() {
   const router = useRouter();
   const { mutate: createActivity } = useMutation({
     mutationKey: ["create activity"],
-    mutationFn: (data: CreateActivityInput) => activityRepository.create(data),
+    mutationFn: (data: CreateActivityInput) => activityService.create(data),
     onSuccess: async (createdActivity) => {
       createdActivity && (await scheduleActivityNotification(createdActivity));
       queryClient.invalidateQueries({ queryKey: ["get activities"] });

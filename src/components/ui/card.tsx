@@ -1,9 +1,9 @@
 import { useAppTheme } from "@/theme/theme-provider";
 import { Pressable, View, ViewProps, ViewStyle } from "react-native";
 
-type CardProps = ViewProps & {
+interface CardProps extends ViewProps {
   onPress?: () => void;
-};
+}
 
 export function Card({ onPress, style, ...props }: CardProps) {
   const { colors, spacing, radius } = useAppTheme();

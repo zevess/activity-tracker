@@ -5,3 +5,5 @@ import * as schema from "./schema";
 const expo = SQLite.openDatabaseSync("tracker.db");
 
 export const db = drizzle(expo, { schema });
+
+export type Database = typeof db;

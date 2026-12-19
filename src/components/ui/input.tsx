@@ -5,7 +5,7 @@ import { TextInput, View } from "react-native";
 import { AppText } from "./app-text";
 import { IconName } from "./icon";
 
-type InputProps = ComponentPropsWithRef<typeof TextInput> & {
+interface InputProps extends ComponentPropsWithRef<typeof TextInput> {
   label?: string;
   variant?: "default" | "filled" | "quiet";
   size?: "sm" | "md" | "lg";
@@ -13,7 +13,7 @@ type InputProps = ComponentPropsWithRef<typeof TextInput> & {
   rightIcon?: IconName;
   error?: string;
   multiline?: boolean;
-};
+}
 
 export function Input({
   label,

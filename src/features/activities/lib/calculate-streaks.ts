@@ -1,23 +1,17 @@
 import {
-    addDays,
-    format,
-    getISODay,
-    isAfter,
-    startOfDay,
-    subDays,
+  addDays,
+  format,
+  getISODay,
+  isAfter,
+  startOfDay,
+  subDays,
 } from "date-fns";
 
 type CalculateStreaksParams = {
-  targetDays: number[];
+  targetDays: number[] | null | undefined;
   completedDates: string[];
   createdAt: Date;
   now?: Date;
-};
-
-type StreakResult = {
-  currentStreak: number;
-  bestStreak: number;
-  totalCompletions: number;
 };
 
 export function calculateStreaks({
@@ -26,7 +20,8 @@ export function calculateStreaks({
   createdAt,
   now = new Date(),
 }: CalculateStreaksParams) {
-  const days = targetDays.length > 0 ? targetDays : [1, 2, 3, 4, 5, 6, 7];
+  const days =
+    targetDays && targetDays.length > 0 ? targetDays : [1, 2, 3, 4, 5, 6, 7];
   const completedSet = new Set(completedDates);
 
   const sortedDates = [...completedDates].sort();

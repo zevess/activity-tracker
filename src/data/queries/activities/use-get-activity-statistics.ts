@@ -1,4 +1,4 @@
-import { activityRepository } from "@/data/repositories/activity-repository";
+import { activityService } from "@/data/service/activity-service";
 import { useQuery } from "@tanstack/react-query";
 
 export function useGetActivityStatistics(activityId: number) {
@@ -9,7 +9,7 @@ export function useGetActivityStatistics(activityId: number) {
     isLoading: isStatisticsLoading,
   } = useQuery({
     queryKey: ["get activity statistics", activityId],
-    queryFn: () => activityRepository.getStatistics(activityId),
+    queryFn: () => activityService.getStatistics(activityId),
   });
 
   return {

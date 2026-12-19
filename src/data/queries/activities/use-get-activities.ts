@@ -1,4 +1,5 @@
-import { activityRepository } from "@/data/repositories/activity-repository";
+// import { activityRepository } from "@/data/repositories/activity-repository";
+import { activityService } from "@/data/service/activity-service";
 import { useQuery } from "@tanstack/react-query";
 
 export function useGetActivities() {
@@ -9,7 +10,7 @@ export function useGetActivities() {
     isError: isActivitiesError,
   } = useQuery({
     queryKey: ["get activities"],
-    queryFn: () => activityRepository.getAll(),
+    queryFn: () => activityService.getAllUncompleted(),
   });
   return {
     activities,
