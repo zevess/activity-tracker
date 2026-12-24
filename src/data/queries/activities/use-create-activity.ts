@@ -1,8 +1,7 @@
-// import { activityRepository } from "@/data/repositories/activity-repository";
 import { activityService } from "@/data/service/activity-service";
+import { notificationService } from "@/data/service/notification-service";
 import { CreateActivityInput } from "@/data/types/activities.types";
 import { appToast } from "@/lib/toast/app-toast";
-import { scheduleActivityNotification } from "@/utils/schedule-notifications";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import * as Haptics from "expo-haptics";
 import { useRouter } from "expo-router";
@@ -14,7 +13,10 @@ export function useCreateActivity() {
     mutationKey: ["create activity"],
     mutationFn: (data: CreateActivityInput) => activityService.create(data),
     onSuccess: async (createdActivity) => {
-      createdActivity && (await scheduleActivityNotification(createdActivity));
+      createdActivity &&
+        (await notificationService.scheduleActivityNotification(
+          createdActivity,
+        ));
       queryClient.invalidateQueries({ queryKey: ["get activities"] });
       queryClient.invalidateQueries({ queryKey: ["get upcoming activities"] });
       queryClient.invalidateQueries({

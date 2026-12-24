@@ -22,7 +22,7 @@ export class ActivityLogsRepository {
     return result[0]?.status ?? null;
   }
 
-  public async getByActivity(activityId: number) {
+  public async getLogsByActivity(activityId: number) {
     const result = await this.db
       .select()
       .from(activityLogs)

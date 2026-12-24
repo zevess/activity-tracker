@@ -1,10 +1,7 @@
-// import { activityLogsRepository } from "@/data/repositories/activity-logs-repository";
-// import { activityRepository } from "@/data/repositories/activity-repository";
-import { activityLogsService } from "@/data/service/activity-logs-service";
 import { activityService } from "@/data/service/activity-service";
+import { notificationService } from "@/data/service/notification-service";
 import { ActivityType } from "@/data/types/activities.types";
 import { appToast } from "@/lib/toast/app-toast";
-import { cancelActivityNotifications } from "@/utils/schedule-notifications";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
 import * as Haptics from "expo-haptics";
@@ -31,11 +28,11 @@ export function useCompleteActivity() {
       if (type === "task") {
         activityService.completeTask(activityId);
       }
-      activityLogsService.complete(activityId, date);
+      activityService.completeHabit(activityId, date);
     },
     onSuccess: async (_, { activityId, date, type }) => {
       if (type === "task") {
-        await cancelActivityNotifications(activityId);
+        await notificationService.cancelActivityNotifications(activityId);
       }
       const dateStr = format(date ?? new Date(), "yyyy-MM-dd");
       queryClient.invalidateQueries({

@@ -36,5 +36,9 @@ export function getTimeDifference(reminderTime?: string | null) {
 export function getTodayFormated() {
   const now = new Date();
   const todayStr = format(now, "yyyy-MM-dd");
-  return {now, todayStr};
+  return { now, todayStr };
+}
+
+export function isoToExpoWeekDay(isoDay: number): number {
+  return isoDay === 7 ? 1 : isoDay + 1;
 }

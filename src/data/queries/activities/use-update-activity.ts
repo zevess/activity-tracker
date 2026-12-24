@@ -1,7 +1,7 @@
 import { activityService } from "@/data/service/activity-service";
+import { notificationService } from "@/data/service/notification-service";
 import { CreateActivityInput } from "@/data/types/activities.types";
 import { appToast } from "@/lib/toast/app-toast";
-import { scheduleActivityNotification } from "@/utils/schedule-notifications";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import * as Haptics from "expo-haptics";
 import { useRouter } from "expo-router";
@@ -16,7 +16,9 @@ export function useUpdateActivity(id: number) {
         activityService.update(id, data),
       onSuccess: async (updatedActivity) => {
         updatedActivity &&
-          (await scheduleActivityNotification(updatedActivity));
+          (await notificationService.scheduleActivityNotification(
+            updatedActivity,
+          ));
         queryClient.invalidateQueries({ queryKey: ["get activities"] });
         queryClient.invalidateQueries({ queryKey: ["get activity by id", id] });
         queryClient.invalidateQueries({ queryKey: ["get garden"] });

@@ -4,22 +4,21 @@ import { getTodayFormated } from "@/utils/date";
 import { getMissedDays } from "@/utils/get-missed-days";
 import { getNextHabitDueDate } from "@/utils/get-next-habit-due-date";
 import {
-    addDays,
-    format,
-    getISODay,
-    isAfter,
-    isBefore,
-    isSameDay,
-    startOfDay,
-    startOfMonth,
-    subDays,
+  addDays,
+  format,
+  getISODay,
+  isAfter,
+  isBefore,
+  startOfDay,
+  startOfMonth,
+  subDays,
 } from "date-fns";
 import { db } from "../db";
 import { ActivityLogsRepository } from "../repositories/activity-logs-repository";
 import { ActivityRepository } from "../repositories/activity-repository";
 import {
-    CreateActivityInput,
-    UpdateActivityInput,
+  CreateActivityInput,
+  UpdateActivityInput,
 } from "../types/activities.types";
 
 export class ActivityService {
@@ -48,8 +47,16 @@ export class ActivityService {
     return await this.activityRepository.getAllUncompleted();
   }
 
+  public async completeHabit(id: number, date: Date) {
+    return await this.activityLogsRepository.complete(id, date);
+  }
+
   public async completeTask(id: number) {
     return await this.activityRepository.completeTask(id);
+  }
+
+  public async getStatus(id: number, date: Date) {
+    return await this.activityLogsRepository.getStatus(id, date);
   }
 
   public async getArchived() {
@@ -104,10 +111,6 @@ export class ActivityService {
             isCompletedToday: false,
             now,
           });
-
-        //   if (isSameDay(nextDueDate, now)) {
-        //     return null;
-        //   }
 
           isOverdue = false;
         }

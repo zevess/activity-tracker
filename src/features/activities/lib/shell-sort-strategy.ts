@@ -61,12 +61,10 @@ export class ShellSortByCategoryStrategy implements SortStrategy {
     for (let gap = Math.floor(n / 2); gap > 0; gap = Math.floor(gap / 2)) {
       for (let i = gap; i < n; i++) {
         const temp = arr[i];
+        const tempId = temp.categoryId ?? -1;
         let j = i;
 
-        const prevId = arr[j - gap].categoryId ?? -1;
-        const tempId = temp.categoryId ?? -1;
-
-        while (j >= gap && prevId > tempId) {
+        while (j >= gap && (arr[j - gap].categoryId ?? -1) > tempId) {
           arr[j] = arr[j - gap];
           j -= gap;
         }
