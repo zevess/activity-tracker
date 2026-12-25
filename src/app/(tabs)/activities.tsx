@@ -1,4 +1,5 @@
 import { AppBottomSheetModal } from "@/components/ui/app-bottom-sheet-modal";
+import { AppText } from "@/components/ui/app-text";
 import { EmptyScreenMessage } from "@/components/ui/empty-screen-message";
 import { IconButton } from "@/components/ui/icon-button";
 import { Screen } from "@/components/ui/screen";
@@ -72,7 +73,9 @@ export default function ActivitiesScreen() {
           }}
         />
       </AppBottomSheetModal>
-
+      <AppText variant="caption" tone="muted">
+        {sortStrategy.name}
+      </AppText>
       <ActivitiesList
         activities={sortedActivities}
         isGrouped={settings?.groupActivities}
